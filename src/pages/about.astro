@@ -1,63 +1,343 @@
 ---
-import AboutHeroImage from '../assets/blog-placeholder-about.jpg';
-import Layout from '../layouts/BlogPost.astro';
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+
+const title = 'About';
+const description = 'codesche — Junior Backend Developer. 의료 인터페이스 개발 경험을 바탕으로 Java/Spring, 그리고 AppSec/Secure Backend로 역량을 확장하는 과정을 기록합니다.';
+
+const career = [
+	{
+		company: '(주)휴니버스글로벌',
+		role: 'PHIS 운영팀 EMR 파트 담당 개발자',
+		period: '2025. 12 ~ 2026. 05',
+		items: [
+			'음성인식 솔루션(Dr. Pencil) 연동 — 클립보드 SOAP 기록지 내용을 EMR 서식에 자동 반영',
+			'불필요한 로그 제거 및 캐싱 적용으로 EMR 화면 로딩 속도 개선',
+			'Claude AI를 활용해 성장발육곡선 데이터 불일치 문제를 분석하고 신규 개발 방향 도출',
+		],
+	},
+	{
+		company: '(주)디무브',
+		role: '아틀라시안 솔루션 엔지니어',
+		period: '2023. 05 ~ 2024. 05',
+		items: [
+			'아틀라시안 제품 설치·구성 기술지원 및 서비스 데스크 운영',
+			'Jira·Confluence 기반 애자일 프로세스 협업 및 일정 관리',
+			'야놀자 클라우드 마이그레이션 — 온프레미스 Jira 20GB, Confluence 4TB 데이터를 Cloud로 이관, Add-on 포함 95% 이상 이관 완료',
+		],
+	},
+	{
+		company: '(주)ACK',
+		role: 'LIS 인터페이스 개발자',
+		period: '2020. 03 ~ 2022. 08',
+		items: [
+			'.NET/C# 기반 국내 병원·의료재단 진단검사장비 인터페이스 설계 및 개발',
+			'ASTM, HL7 v2.x 프로토콜 기반 데이터 파싱 및 EMR 연동 처리',
+			'TCP/IP, RS-232, FTP 등 다양한 통신 방식으로 장비-EMR 데이터 송수신 구현',
+			'Sysmex WAM, Biorad QC, M2I QC 등 외부 솔루션 연동, 병원 온프레미스 인프라 구축',
+		],
+	},
+];
+
+const skillGroups = [
+	{ label: 'Backend', items: ['Java', 'Spring Boot', 'Spring MVC', 'Spring Batch', 'JPA', 'QueryDSL', '.NET/C#'] },
+	{ label: 'Database', items: ['MySQL', 'PostgreSQL', 'Redis', 'MongoDB'] },
+	{ label: 'DevOps', items: ['Docker', 'Jenkins', 'GitHub Actions', 'AWS(EC2/RDS/S3)', 'Nginx'] },
+	{ label: 'Observability', items: ['ELK Stack', 'Prometheus', 'Grafana'] },
+];
+
+const certificates = [
+	{ name: '리눅스마스터 2급', date: '2024. 10' },
+	{ name: 'ITIL Foundation v4', date: '2023. 06' },
+	{ name: 'SQL 개발자', date: '2022. 12' },
+];
 ---
 
-<Layout
-	title="About Me"
-	description="Lorem ipsum dolor sit amet"
-	pubDate={new Date('August 08 2021')}
-	heroImage={AboutHeroImage}
->
-	<p>
-		Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut
-		labore et dolore magna aliqua. Vitae ultricies leo integer malesuada nunc vel risus commodo
-		viverra. Adipiscing enim eu turpis egestas pretium. Euismod elementum nisi quis eleifend quam
-		adipiscing. In hac habitasse platea dictumst vestibulum. Sagittis purus sit amet volutpat. Netus
-		et malesuada fames ac turpis egestas. Eget magna fermentum iaculis eu non diam phasellus
-		vestibulum lorem. Varius sit amet mattis vulputate enim. Habitasse platea dictumst quisque
-		sagittis. Integer quis auctor elit sed vulputate mi. Dictumst quisque sagittis purus sit amet.
-	</p>
+<!doctype html>
+<html lang="ko">
+	<head>
+		<BaseHead title={title} description={description} />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<section class="intro">
+				<p class="eyebrow">About</p>
+				<h1>codesche</h1>
+				<p class="role">Junior Backend Developer</p>
+				<p class="lede">
+					4년의 경력을 통해, .NET/C# 기반 의료 인터페이스 개발에서 시작해 Java/Spring
+					Boot로 역량을 확장해왔습니다. HL7, ASTM 프로토콜로 의료장비와 EMR을 연동하는 일을 오래 했고,
+					지금은 AppSec·Secure Backend·DevSecOps 방향으로 커리어를 전환하는 중입니다. 이 블로그는 그
+					학습과 포트폴리오를 기록하는 공간입니다.
+				</p>
+				<div class="cta">
+					<a class="button" href="https://github.com/codesche" target="_blank" rel="noopener">GitHub</a>
+					<a class="button button-outline" href="/portfolio">Portfolio 보기</a>
+				</div>
+			</section>
 
-	<p>
-		Morbi tristique senectus et netus. Id semper risus in hendrerit gravida rutrum quisque non
-		tellus. Habitasse platea dictumst quisque sagittis purus sit amet. Tellus molestie nunc non
-		blandit massa. Cursus vitae congue mauris rhoncus. Accumsan tortor posuere ac ut. Fringilla urna
-		porttitor rhoncus dolor. Elit ullamcorper dignissim cras tincidunt lobortis. In cursus turpis
-		massa tincidunt dui ut ornare lectus. Integer feugiat scelerisque varius morbi enim nunc.
-		Bibendum neque egestas congue quisque egestas diam. Cras ornare arcu dui vivamus arcu felis
-		bibendum. Dignissim suspendisse in est ante in nibh mauris. Sed tempus urna et pharetra pharetra
-		massa massa ultricies mi.
-	</p>
+			<section>
+				<h2>가치관</h2>
+				<ul class="values">
+					<li>
+						<strong>1일 1커밋.</strong> 꾸준함의 가치를 알기에, 배운 내용을 매일 GitHub과 블로그에
+						기록으로 남깁니다.
+					</li>
+					<li>
+						<strong>Clean Code와 Test.</strong> 핵심 도메인 커버리지 80% 이상을 목표로, 테스트 가능한
+						코드를 습관적으로 고민합니다.
+					</li>
+					<li>
+						<strong>비즈니스 기여.</strong> 기술 자체보다 그 기술이 비즈니스 성장에 어떻게 기여하는지를
+						우선으로 생각합니다.
+					</li>
+				</ul>
+			</section>
 
-	<p>
-		Mollis nunc sed id semper risus in. Convallis a cras semper auctor neque. Diam sit amet nisl
-		suscipit. Lacus viverra vitae congue eu consequat ac felis donec. Egestas integer eget aliquet
-		nibh praesent tristique magna sit amet. Eget magna fermentum iaculis eu non diam. In vitae
-		turpis massa sed elementum. Tristique et egestas quis ipsum suspendisse ultrices. Eget lorem
-		dolor sed viverra ipsum. Vel turpis nunc eget lorem dolor sed viverra. Posuere ac ut consequat
-		semper viverra nam. Laoreet suspendisse interdum consectetur libero id faucibus. Diam phasellus
-		vestibulum lorem sed risus ultricies tristique. Rhoncus dolor purus non enim praesent elementum
-		facilisis. Ultrices tincidunt arcu non sodales neque. Tempus egestas sed sed risus pretium quam
-		vulputate. Viverra suspendisse potenti nullam ac tortor vitae purus faucibus ornare. Fringilla
-		urna porttitor rhoncus dolor purus non. Amet dictum sit amet justo donec enim.
-	</p>
+			<section>
+				<h2>현재 방향성</h2>
+				<p>
+					의료 인터페이스와 백엔드 개발 경험을 바탕으로, AppSec/Secure Backend/DevSecOps 영역으로
+					역량을 넓히고 있습니다. 학습 로드맵(LV.00 ~ LV.09) 진행 상황은 블로그에 실시간으로
+					기록합니다.
+				</p>
+			</section>
 
-	<p>
-		Mattis ullamcorper velit sed ullamcorper morbi tincidunt. Tortor posuere ac ut consequat semper
-		viverra. Tellus mauris a diam maecenas sed enim ut sem viverra. Venenatis urna cursus eget nunc
-		scelerisque viverra mauris in. Arcu ac tortor dignissim convallis aenean et tortor at. Curabitur
-		gravida arcu ac tortor dignissim convallis aenean et tortor. Egestas tellus rutrum tellus
-		pellentesque eu. Fusce ut placerat orci nulla pellentesque dignissim enim sit amet. Ut enim
-		blandit volutpat maecenas volutpat blandit aliquam etiam. Id donec ultrices tincidunt arcu. Id
-		cursus metus aliquam eleifend mi.
-	</p>
+			<section>
+				<h2>경력</h2>
+				<ol class="timeline">
+					{
+						career.map((job) => (
+							<li class="timeline-item">
+								<div class="timeline-marker" aria-hidden="true" />
+								<div class="timeline-content">
+									<div class="timeline-head">
+										<h3>{job.company}</h3>
+										<span class="period">{job.period}</span>
+									</div>
+									<p class="job-role">{job.role}</p>
+									<ul>
+										{job.items.map((item) => <li>{item}</li>)}
+									</ul>
+								</div>
+							</li>
+						))
+					}
+				</ol>
+			</section>
 
-	<p>
-		Tempus quam pellentesque nec nam aliquam sem. Risus at ultrices mi tempus imperdiet. Id porta
-		nibh venenatis cras sed felis eget velit. Ipsum a arcu cursus vitae. Facilisis magna etiam
-		tempor orci eu lobortis elementum. Tincidunt dui ut ornare lectus sit. Quisque non tellus orci
-		ac. Blandit libero volutpat sed cras. Nec tincidunt praesent semper feugiat nibh sed pulvinar
-		proin gravida. Egestas integer eget aliquet nibh praesent tristique magna.
-	</p>
-</Layout>
+			<section>
+				<h2>기술 스택</h2>
+				<div class="skill-groups">
+					{
+						skillGroups.map((group) => (
+							<div class="skill-group">
+								<h3>{group.label}</h3>
+								<ul class="badge-list">
+									{group.items.map((item) => <li class="badge">{item}</li>)}
+								</ul>
+							</div>
+						))
+					}
+				</div>
+			</section>
+
+			<section class="two-col">
+				<div>
+					<h2>Education</h2>
+					<p>방송통신대학교 컴퓨터과학과 [재학중] (2026. 03 ~ 2028. 02)</p>
+					<p>동양미래대학교 로봇공학과 [졸업] 
+					<br>
+					(2018. 02)</p>
+				</div>
+				<div>
+					<h2>Certificates</h2>
+					<ul class="plain-list">
+						{
+							certificates.map((cert) => (
+								<li>
+									{cert.name} <span class="period">({cert.date})</span>
+								</li>
+							))
+						}
+					</ul>
+				</div>
+			</section>
+
+			<section>
+				<h2>Contact</h2>
+				<p>
+					연락은 <a href="mailto:codesche@gmail.com" target="_blank" rel="noopener">Gmail</a>을 통해
+					주시면 확인 후 답변드립니다. 이력서·상세 포트폴리오는 별도 요청 시 안내해 드립니다.
+				</p>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	main {
+		width: 720px;
+		max-width: calc(100% - 2em);
+		margin: auto;
+		padding: 3em 1em;
+	}
+	section {
+		margin-bottom: 3em;
+	}
+	.eyebrow {
+		margin: 0 0 0.25em 0;
+		color: rgb(var(--gray));
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		font-size: 0.85em;
+	}
+	.intro h1 {
+		margin-bottom: 0.1em;
+	}
+	.role {
+		margin: 0 0 1em 0;
+		color: var(--accent);
+		font-weight: 700;
+	}
+	.lede {
+		font-size: 1.05em;
+	}
+	.cta {
+		display: flex;
+		gap: 0.75em;
+		margin-top: 1.5em;
+	}
+	.button {
+		display: inline-block;
+		padding: 0.6em 1.2em;
+		border-radius: 8px;
+		background: var(--accent);
+		color: white;
+		text-decoration: none;
+		font-weight: 700;
+	}
+	.button:hover {
+		background: var(--accent-dark);
+		color: white;
+	}
+	.button-outline {
+		background: transparent;
+		color: var(--accent);
+		border: 2px solid var(--accent);
+	}
+	.button-outline:hover {
+		background: var(--accent);
+		color: white;
+	}
+	.values {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.values li {
+		padding: 0.9em 0;
+		border-bottom: 1px solid rgb(var(--gray-light));
+	}
+	.values li:last-child {
+		border-bottom: none;
+	}
+
+	.timeline {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		border-left: 2px solid rgb(var(--gray-light));
+	}
+	.timeline-item {
+		position: relative;
+		padding: 0 0 2em 1.5em;
+	}
+	.timeline-item:last-child {
+		padding-bottom: 0;
+	}
+	.timeline-marker {
+		position: absolute;
+		left: -7px;
+		top: 0.35em;
+		width: 12px;
+		height: 12px;
+		border-radius: 50%;
+		background: var(--accent);
+	}
+	.timeline-head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.5em;
+	}
+	.timeline-head h3 {
+		margin: 0;
+		font-size: 1.2em;
+	}
+	.period {
+		color: rgb(var(--gray));
+		font-size: 0.9em;
+	}
+	.job-role {
+		margin: 0.2em 0 0.6em 0;
+		font-weight: 700;
+		color: rgb(var(--gray-dark));
+	}
+	.timeline-content ul {
+		margin: 0;
+		padding-left: 1.2em;
+	}
+	.timeline-content li {
+		margin-bottom: 0.35em;
+	}
+
+	.skill-groups {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 1.5em;
+	}
+	.skill-group h3 {
+		font-size: 1em;
+		margin-bottom: 0.5em;
+	}
+	.badge-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4em;
+	}
+	.badge {
+		background: rgb(var(--gray-light));
+		color: rgb(var(--gray-dark));
+		padding: 0.25em 0.7em;
+		border-radius: 999px;
+		font-size: 0.85em;
+	}
+
+	.two-col {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 1.5em;
+	}
+	.plain-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	.plain-list li {
+		margin-bottom: 0.4em;
+	}
+
+	@media (max-width: 640px) {
+		.skill-groups,
+		.two-col {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>
