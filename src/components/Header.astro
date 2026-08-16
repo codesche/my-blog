@@ -1,12 +1,16 @@
 ---
-import { SITE_TITLE } from '../consts';
 import HeaderLink from './HeaderLink.astro';
 import ThemeToggle from './ThemeToggle.astro';
 ---
 
 <header>
 	<nav>
-		<h2><a href="/">{SITE_TITLE}</a></h2>
+		<h2>
+			<a href="/" class="brand">
+				<span class="mark">&lt;/&gt;</span>
+				<span class="brand-text">codesche</span>
+			</a>
+		</h2>
 		<div class="internal-links">
 			<HeaderLink href="/">Home</HeaderLink>
 			<HeaderLink href="/writing">Writing</HeaderLink>
@@ -24,17 +28,42 @@ import ThemeToggle from './ThemeToggle.astro';
 	}
 	h2 {
 		margin: 0;
-		font-size: 1em;
+		font-size: 1.1em;
+		flex-shrink: 0;
 	}
-
-	h2 a,
-	h2 a.active {
+	.brand {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5em;
+		color: rgb(var(--black));
 		text-decoration: none;
+	}
+	.mark {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 1.8em;
+		height: 1.8em;
+		border-radius: 6px;
+		background: var(--accent);
+		color: #fff;
+		font-family: var(--font-d2coding), monospace;
+		font-size: 0.75em;
+		font-weight: 700;
+	}
+	.brand-text {
+		font-weight: 700;
 	}
 	nav {
 		display: flex;
+		flex-wrap: wrap;
+		row-gap: 0.5em;
 		align-items: center;
 		justify-content: space-between;
+	}
+	.internal-links {
+		display: flex;
+		flex-wrap: wrap;
 	}
 	nav a {
 		padding: 1em 0.5em;
@@ -45,5 +74,22 @@ import ThemeToggle from './ThemeToggle.astro';
 	nav a.active {
 		text-decoration: none;
 		border-bottom-color: var(--accent);
+	}
+	@media (max-width: 600px) {
+		header {
+			padding: 0.5em 1em;
+		}
+		nav {
+			padding: 0.25em 0;
+		}
+		.internal-links {
+			order: 3;
+			width: 100%;
+			justify-content: center;
+			gap: 0.5em;
+		}
+		nav a {
+			padding: 0.5em;
+		}
 	}
 </style>
