@@ -12,19 +12,19 @@ export default defineConfig({
   fonts: [
       {
           provider: fontProviders.local(),
-          name: 'Atkinson',
-          cssVariable: '--font-atkinson',
-          fallbacks: ['sans-serif'],
+          name: 'D2Coding',
+          cssVariable: '--font-d2coding',
+          fallbacks: ['ui-monospace', 'SFMono-Regular', 'monospace'],
           options: {
               variants: [
                   {
-                      src: ['./src/assets/fonts/atkinson-regular.woff'],
+                      src: ['./src/assets/fonts/D2Coding-ligature-regular.woff2'],
                       weight: 400,
                       style: 'normal',
                       display: 'swap',
                   },
                   {
-                      src: ['./src/assets/fonts/atkinson-bold.woff'],
+                      src: ['./src/assets/fonts/D2Coding-ligature-bold.woff2'],
                       weight: 700,
                       style: 'normal',
                       display: 'swap',

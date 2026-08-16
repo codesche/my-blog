@@ -1,7 +1,7 @@
 ---
 title: '개발자가 AI를 유용하게 활용하는 방법'
 description: '코드 리뷰, 테스트 작성, 학습, 문서화까지 — 실무에서 AI를 도구로 다루는 몇 가지 원칙과 방법을 정리했습니다.'
-pubDate: 'Aug 16 2026'
+pubDate: '2026-08-16T23:40:00+09:00'
 tags: ['AI', 'Productivity', 'Backend']
 ---
 
