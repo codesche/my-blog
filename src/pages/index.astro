@@ -17,22 +17,45 @@ const posts = (await getCollection('blog'))
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
 		<style>
 			.intro {
-				margin-bottom: 2.5em;
+				margin-bottom: 3em;
 			}
 			.eyebrow {
-				margin: 0 0 0.25em 0;
-				color: rgb(var(--gray));
-				text-transform: uppercase;
-				letter-spacing: 0.08em;
+				display: inline-block;
+				margin: 0 0 1em 0;
+				padding: 0.35em 0.9em;
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 999px;
+				background: rgb(var(--gray-light) / 0.4);
+				color: rgb(var(--gray-dark));
 				font-size: 0.85em;
 			}
 			.intro h1 {
-				margin: 0 0 0.75em 0;
+				margin: 0 0 0.9em 0;
 			}
 			.lede {
 				max-width: 640px;
 				color: rgb(var(--gray-dark));
-				line-height: 1.7;
+				line-height: 1.8;
+			}
+			.section-head {
+				display: flex;
+				align-items: baseline;
+				justify-content: space-between;
+				gap: 1em;
+				margin-bottom: 0.5em;
+			}
+			.section-head h2 {
+				margin: 0;
+				font-size: 1.3em;
+			}
+			.all-posts {
+				flex-shrink: 0;
+				color: rgb(var(--gray));
+				font-size: 0.9em;
+				text-decoration: none;
+			}
+			.all-posts:hover {
+				color: var(--accent);
 			}
 			.post-list {
 				list-style: none;
@@ -40,26 +63,65 @@ const posts = (await getCollection('blog'))
 				padding: 0;
 			}
 			.post-list li {
-				display: flex;
-				justify-content: space-between;
-				gap: 1em;
-				padding: 0.7em 0;
 				border-bottom: 1px solid rgb(var(--gray-light));
 			}
 			.post-list li:last-child {
 				border-bottom: none;
 			}
-			.post-list a {
-				color: rgb(var(--black));
+			.post-card {
+				display: flex;
+				gap: 1.5em;
+				padding: 1.25em 0;
+				color: inherit;
 				text-decoration: none;
 			}
-			.post-list a:hover {
+			.post-card .date {
+				flex: 0 0 130px;
+				padding-top: 0.2em;
+				color: rgb(var(--gray));
+				font-size: 0.85em;
+			}
+			.post-card .content {
+				flex: 1;
+				min-width: 0;
+				display: flex;
+				flex-direction: column;
+				gap: 0.4em;
+			}
+			.post-card .title {
+				font-weight: 700;
+				font-size: 1.15em;
+				color: rgb(var(--black));
+			}
+			.post-card:hover .title {
 				color: var(--accent);
 			}
-			.post-list .date {
-				flex-shrink: 0;
+			.post-card .desc {
+				color: rgb(var(--gray-dark));
+				font-size: 0.95em;
+				line-height: 1.6;
+			}
+			.post-card .tags {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.6em;
+				margin-top: 0.2em;
+			}
+			.post-card .tag {
 				color: rgb(var(--gray));
-				font-size: 0.9em;
+				font-size: 0.75em;
+				letter-spacing: 0.03em;
+				text-transform: uppercase;
+			}
+			@media (max-width: 640px) {
+				.post-card {
+					flex-direction: column;
+					gap: 0.5em;
+				}
+				.post-card .date {
+					flex: none;
+					padding-top: 0;
+				}
 			}
 		</style>
 	</head>
@@ -80,15 +142,30 @@ const posts = (await getCollection('blog'))
 			</section>
 
 			<section>
-				<h2>최근 게시글</h2>
+				<div class="section-head">
+					<h2>Latest Writing</h2>
+					<a class="all-posts" href="/writing">All posts →</a>
+				</div>
 				<ul class="post-list">
 					{
 						posts.map((post) => (
 							<li>
-								<a href={`/writing/${post.id}/`}>{post.data.title}</a>
-								<span class="date">
-									<FormattedDate date={post.data.pubDate} />
-								</span>
+								<a class="post-card" href={`/writing/${post.id}/`}>
+									<span class="date">
+										<FormattedDate date={post.data.pubDate} />
+									</span>
+									<span class="content">
+										<span class="title">{post.data.title}</span>
+										<span class="desc">{post.data.description}</span>
+										{post.data.tags.length > 0 && (
+											<span class="tags">
+												{post.data.tags.map((tag) => (
+													<span class="tag">{tag}</span>
+												))}
+											</span>
+										)}
+									</span>
+								</a>
 							</li>
 						))
 					}
