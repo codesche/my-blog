@@ -1,19 +1,99 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+const posts = (await getCollection('blog'))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 25);
 ---
 
 <!doctype html>
 <html lang="ko">
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<style>
+			.intro {
+				margin-bottom: 2.5em;
+			}
+			.eyebrow {
+				margin: 0 0 0.25em 0;
+				color: rgb(var(--gray));
+				text-transform: uppercase;
+				letter-spacing: 0.08em;
+				font-size: 0.85em;
+			}
+			.intro h1 {
+				margin: 0 0 0.75em 0;
+			}
+			.lede {
+				max-width: 640px;
+				color: rgb(var(--gray-dark));
+				line-height: 1.7;
+			}
+			.post-list {
+				list-style: none;
+				margin: 0;
+				padding: 0;
+			}
+			.post-list li {
+				display: flex;
+				justify-content: space-between;
+				gap: 1em;
+				padding: 0.7em 0;
+				border-bottom: 1px solid rgb(var(--gray-light));
+			}
+			.post-list li:last-child {
+				border-bottom: none;
+			}
+			.post-list a {
+				color: rgb(var(--black));
+				text-decoration: none;
+			}
+			.post-list a:hover {
+				color: var(--accent);
+			}
+			.post-list .date {
+				flex-shrink: 0;
+				color: rgb(var(--gray));
+				font-size: 0.9em;
+			}
+		</style>
 	</head>
 	<body>
 		<Header />
 		<main>
-			<h1>Home</h1>
+			<section class="intro">
+				<p class="eyebrow">Home</p>
+				<h1>codesche</h1>
+				<p class="lede">
+					안녕하세요, codesche입니다.<br />
+					입출력의 결과가 확실하게 나타나는 개발에 매력을 느껴 개발의 길을 걷고 있습니다.
+					언제나 배움에 충실하고 무한한 성장을 할 수 있는 워라밸을 지향하며 책임과 자유를
+					중시하는 개발자로서 다양한 경험을 통해 쌓은 지식과 노하우를 공유하고 있습니다. 내가
+					알고 있는 지식과 정보를 쉽게 전달하기 위해 노력합니다.<br />
+					개발과 엔지니어링을 모두 잘하고 싶은 차세대 올라운더를 지향하고 있습니다.
+				</p>
+			</section>
+
+			<section>
+				<h2>최근 게시글</h2>
+				<ul class="post-list">
+					{
+						posts.map((post) => (
+							<li>
+								<a href={`/writing/${post.id}/`}>{post.data.title}</a>
+								<span class="date">
+									<FormattedDate date={post.data.pubDate} />
+								</span>
+							</li>
+						))
+					}
+				</ul>
+			</section>
 		</main>
 		<Footer />
 	</body>
