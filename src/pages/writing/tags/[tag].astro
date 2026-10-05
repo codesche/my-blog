@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import PostList from '../../../components/PostList.astro';
+import WritingLayout from '../../../layouts/WritingLayout.astro';
+import { getTagCounts, slugifyTag } from '../../../utils/tags';
+
+export async function getStaticPaths() {
+	const posts = await getCollection('blog');
+	const tagCounts = getTagCounts(posts);
+	return tagCounts.map(({ tag }) => ({
+		params: { tag: slugifyTag(tag) },
+		props: { tag },
+	}));
+}
+
+const { tag } = Astro.props;
+const posts = (await getCollection('blog'))
+	.filter((post) => post.data.tags.includes(tag))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<WritingLayout heading={tag} count={posts.length} activeTag={tag}>
+	<PostList posts={posts} />
+</WritingLayout>

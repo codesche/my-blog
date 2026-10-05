@@ -1,0 +1,72 @@
+---
+import { getCollection } from 'astro:content';
+import { getTagCounts, slugifyTag } from '../utils/tags';
+
+interface Props {
+	activeTag?: string;
+}
+
+const { activeTag } = Astro.props;
+const posts = await getCollection('blog');
+const tagCounts = getTagCounts(posts);
+---
+
+<nav class="category-nav" aria-label="카테고리">
+	<a href="/writing" class:list={['category-link', { active: !activeTag }]}>
+		<span>전체</span>
+		<span class="count">{posts.length}</span>
+	</a>
+	{
+		tagCounts.map(({ tag, count }) => (
+			<a
+				href={`/writing/tags/${slugifyTag(tag)}`}
+				class:list={['category-link', { active: activeTag === tag }]}
+			>
+				<span>{tag}</span>
+				<span class="count">{count}</span>
+			</a>
+		))
+	}
+</nav>
+
+<style>
+	.category-nav {
+		display: flex;
+		flex-direction: column;
+		gap: 0.2em;
+	}
+	.category-link {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 0.5em;
+		padding: 0.5em 0.75em;
+		border-radius: 6px;
+		color: rgb(var(--gray-dark));
+		text-decoration: none;
+		font-size: 0.9em;
+	}
+	.category-link:hover {
+		background: rgb(var(--gray-light) / 0.5);
+	}
+	.category-link.active {
+		background: rgb(var(--gray-light));
+		color: rgb(var(--black));
+		font-weight: 700;
+	}
+	.count {
+		color: rgb(var(--gray));
+		font-size: 0.85em;
+	}
+	@media (max-width: 800px) {
+		.category-nav {
+			flex-direction: row;
+			flex-wrap: wrap;
+			gap: 0.5em;
+		}
+		.category-link {
+			padding: 0.35em 0.8em;
+			border: 1px solid rgb(var(--gray-light));
+		}
+	}
+</style>
