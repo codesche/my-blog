@@ -4,15 +4,16 @@ import { getTagCounts, slugifyTag } from '../utils/tags';
 
 interface Props {
 	activeTag?: string;
+	showActive?: boolean;
 }
 
-const { activeTag } = Astro.props;
+const { activeTag, showActive = true } = Astro.props;
 const posts = await getCollection('blog');
 const tagCounts = getTagCounts(posts);
 ---
 
 <nav class="category-nav" aria-label="카테고리">
-	<a href="/writing" class:list={['category-link', { active: !activeTag }]}>
+	<a href="/writing" class:list={['category-link', { active: showActive && !activeTag }]}>
 		<span>전체</span>
 		<span class="count">{posts.length}</span>
 	</a>
@@ -20,7 +21,7 @@ const tagCounts = getTagCounts(posts);
 		tagCounts.map(({ tag, count }) => (
 			<a
 				href={`/writing/tags/${slugifyTag(tag)}`}
-				class:list={['category-link', { active: activeTag === tag }]}
+				class:list={['category-link', { active: showActive && activeTag === tag }]}
 			>
 				<span>{tag}</span>
 				<span class="count">{count}</span>
