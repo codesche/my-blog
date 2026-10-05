@@ -1,10 +1,10 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
-import CategorySidebar from '../components/CategorySidebar.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
+import SidebarShell from '../components/SidebarShell.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 const posts = (await getCollection('blog'))
@@ -17,26 +17,6 @@ const posts = (await getCollection('blog'))
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
 		<style>
-			.layout {
-				display: grid;
-				grid-template-columns: 220px minmax(0, 1fr) 220px;
-				gap: 2.5em;
-				width: auto;
-				max-width: none;
-				margin: 0;
-				padding: 3em 1em;
-			}
-			.sidebar {
-				position: sticky;
-				top: 2em;
-				align-self: start;
-			}
-			.content {
-				width: 100%;
-				max-width: 720px;
-				min-width: 0;
-				margin: 0 auto;
-			}
 			.intro {
 				margin-bottom: 3em;
 			}
@@ -134,21 +114,6 @@ const posts = (await getCollection('blog'))
 				letter-spacing: 0.03em;
 				text-transform: uppercase;
 			}
-			@media (max-width: 1200px) {
-				.layout {
-					grid-template-columns: 200px minmax(0, 1fr);
-				}
-			}
-			@media (max-width: 800px) {
-				.layout {
-					grid-template-columns: 1fr;
-					gap: 1.5em;
-					padding: 2em 1em;
-				}
-				.sidebar {
-					position: static;
-				}
-			}
 			@media (max-width: 640px) {
 				.post-card {
 					flex-direction: column;
@@ -163,56 +128,51 @@ const posts = (await getCollection('blog'))
 	</head>
 	<body>
 		<Header />
-		<main class="layout">
-			<aside class="sidebar">
-				<CategorySidebar showActive={false} />
-			</aside>
-			<div class="content">
-				<section class="intro">
-					<p class="eyebrow">Home</p>
-					<h1>codesche</h1>
-					<p class="lede">
-						안녕하세요, codesche입니다.<br />
-						입출력의 결과가 확실하게 나타나는 개발에 매력을 느껴 개발의 길을 걷고 있습니다.
-						언제나 배움에 충실하고 무한한 성장을 할 수 있는 워라밸을 지향하며 책임과 자유를
-						중시하는 개발자로서 다양한 경험을 통해 쌓은 지식과 노하우를 공유하고 있습니다. 내가
-						알고 있는 지식과 정보를 쉽게 전달하기 위해 노력합니다.<br />
-						개발과 엔지니어링을 모두 잘하고 싶은 차세대 올라운더를 지향하고 있습니다.
-					</p>
-				</section>
+		<SidebarShell showActive={false}>
+			<section class="intro">
+				<p class="eyebrow">Home</p>
+				<h1>codesche</h1>
+				<p class="lede">
+					안녕하세요, codesche입니다.<br />
+					입출력의 결과가 확실하게 나타나는 개발에 매력을 느껴 개발의 길을 걷고 있습니다.
+					언제나 배움에 충실하고 무한한 성장을 할 수 있는 워라밸을 지향하며 책임과 자유를
+					중시하는 개발자로서 다양한 경험을 통해 쌓은 지식과 노하우를 공유하고 있습니다. 내가
+					알고 있는 지식과 정보를 쉽게 전달하기 위해 노력합니다.<br />
+					개발과 엔지니어링을 모두 잘하고 싶은 차세대 올라운더를 지향하고 있습니다.
+				</p>
+			</section>
 
-				<section>
-					<div class="section-head">
-						<h2>Latest Writing</h2>
-						<a class="all-posts" href="/writing">All posts →</a>
-					</div>
-					<ul class="post-list">
-						{
-							posts.map((post) => (
-								<li>
-									<a class="post-card" href={`/writing/${post.id}/`}>
-										<span class="date">
-											<FormattedDate date={post.data.pubDate} />
-										</span>
-										<span class="content">
-											<span class="title">{post.data.title}</span>
-											<span class="desc">{post.data.description}</span>
-											{post.data.tags.length > 0 && (
-												<span class="tags">
-													{post.data.tags.map((tag) => (
-														<span class="tag">{tag}</span>
-													))}
-												</span>
-											)}
-										</span>
-									</a>
-								</li>
-							))
-						}
-					</ul>
-				</section>
-			</div>
-		</main>
+			<section>
+				<div class="section-head">
+					<h2>Latest Writing</h2>
+					<a class="all-posts" href="/writing">All posts →</a>
+				</div>
+				<ul class="post-list">
+					{
+						posts.map((post) => (
+							<li>
+								<a class="post-card" href={`/writing/${post.id}/`}>
+									<span class="date">
+										<FormattedDate date={post.data.pubDate} />
+									</span>
+									<span class="content">
+										<span class="title">{post.data.title}</span>
+										<span class="desc">{post.data.description}</span>
+										{post.data.tags.length > 0 && (
+											<span class="tags">
+												{post.data.tags.map((tag) => (
+													<span class="tag">{tag}</span>
+												))}
+											</span>
+										)}
+									</span>
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</section>
+		</SidebarShell>
 		<Footer />
 	</body>
 </html>

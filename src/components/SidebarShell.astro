@@ -1,0 +1,57 @@
+---
+import CategorySidebar from './CategorySidebar.astro';
+
+interface Props {
+	activeTag?: string;
+	showActive?: boolean;
+}
+
+const { activeTag, showActive = true } = Astro.props;
+---
+
+<main class="layout">
+	<aside class="sidebar">
+		<CategorySidebar activeTag={activeTag} showActive={showActive} />
+	</aside>
+	<div class="content">
+		<slot />
+	</div>
+</main>
+
+<style>
+	.layout {
+		display: grid;
+		grid-template-columns: 220px minmax(0, 1fr) 220px;
+		gap: 2.5em;
+		width: auto;
+		max-width: none;
+		margin: 0;
+		padding: 3em 1em;
+	}
+	.sidebar {
+		position: sticky;
+		top: 2em;
+		align-self: start;
+	}
+	.content {
+		width: 100%;
+		max-width: 720px;
+		min-width: 0;
+		margin: 0 auto;
+	}
+	@media (max-width: 1200px) {
+		.layout {
+			grid-template-columns: 200px minmax(0, 1fr);
+		}
+	}
+	@media (max-width: 800px) {
+		.layout {
+			grid-template-columns: 1fr;
+			gap: 1.5em;
+			padding: 2em 1em;
+		}
+		.sidebar {
+			position: static;
+		}
+	}
+</style>
