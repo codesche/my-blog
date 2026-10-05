@@ -46,18 +46,35 @@ const tagCounts = getTagCounts(posts);
 		color: rgb(var(--gray-dark));
 		text-decoration: none;
 		font-size: 0.9em;
+		transition:
+			background-color 0.15s ease,
+			color 0.15s ease,
+			box-shadow 0.15s ease,
+			transform 0.15s ease;
 	}
-	.category-link:hover {
+	.category-link:hover,
+	.category-link:focus-visible {
 		background: rgb(var(--gray-light) / 0.5);
+		color: var(--accent);
+		transform: translateX(4px);
 	}
 	.category-link.active {
 		background: rgb(var(--gray-light));
 		color: rgb(var(--black));
 		font-weight: 700;
+		box-shadow: inset 3px 0 0 var(--accent);
+	}
+	.category-link.active:hover {
+		color: var(--accent);
 	}
 	.count {
 		color: rgb(var(--gray));
 		font-size: 0.85em;
+		transition: color 0.15s ease;
+	}
+	.category-link:hover .count,
+	.category-link.active .count {
+		color: var(--accent);
 	}
 	@media (max-width: 800px) {
 		.category-nav {
@@ -68,6 +85,24 @@ const tagCounts = getTagCounts(posts);
 		.category-link {
 			padding: 0.35em 0.8em;
 			border: 1px solid rgb(var(--gray-light));
+		}
+		.category-link:hover,
+		.category-link:focus-visible {
+			border-color: var(--accent);
+			transform: none;
+		}
+		.category-link.active {
+			border-color: var(--accent);
+			box-shadow: none;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.category-link {
+			transition: none;
+		}
+		.category-link:hover,
+		.category-link:focus-visible {
+			transform: none;
 		}
 	}
 </style>

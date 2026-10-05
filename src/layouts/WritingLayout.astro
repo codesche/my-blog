@@ -23,12 +23,23 @@ const pageDescription = activeTag ? `'${heading}' 태그의 글 모아보기` : 
 		<style>
 			.layout {
 				display: grid;
-				grid-template-columns: 200px 1fr;
+				grid-template-columns: 220px minmax(0, 1fr) 220px;
 				gap: 2.5em;
-				width: 960px;
-				max-width: calc(100% - 2em);
-				margin: auto;
+				width: auto;
+				max-width: none;
+				margin: 0;
 				padding: 3em 1em;
+			}
+			.sidebar {
+				position: sticky;
+				top: 2em;
+				align-self: start;
+			}
+			.content {
+				width: 100%;
+				max-width: 720px;
+				min-width: 0;
+				margin: 0 auto;
 			}
 			.intro {
 				margin-bottom: 2.5em;
@@ -51,11 +62,19 @@ const pageDescription = activeTag ? `'${heading}' 태그의 글 모아보기` : 
 				color: rgb(var(--gray));
 				font-size: 0.95em;
 			}
+			@media (max-width: 1200px) {
+				.layout {
+					grid-template-columns: 200px minmax(0, 1fr);
+				}
+			}
 			@media (max-width: 800px) {
 				.layout {
 					grid-template-columns: 1fr;
 					gap: 1.5em;
 					padding: 2em 1em;
+				}
+				.sidebar {
+					position: static;
 				}
 			}
 		</style>
@@ -63,7 +82,9 @@ const pageDescription = activeTag ? `'${heading}' 태그의 글 모아보기` : 
 	<body>
 		<Header />
 		<main class="layout">
-			<CategorySidebar activeTag={activeTag} />
+			<aside class="sidebar">
+				<CategorySidebar activeTag={activeTag} />
+			</aside>
 			<div class="content">
 				<section class="intro">
 					<p class="eyebrow">Writing</p>
