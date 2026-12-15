@@ -1,51 +1,56 @@
 /*
-  The CSS in this style tag is based off of Bear Blog's default CSS.
-  https://github.com/HermanMartinus/bearblog/blob/297026a877bc2ab2b3bdfbd6b9f7961c350917dd/templates/styles/blog/default.css
-  License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
+  codesche — monochrome theme
+  잉크(검정)와 종이(흰색) 두 가지 색만 쓰고, 회색은 그 사이 농도로만 사용한다.
  */
 
 :root {
-	--accent: #2337ff;
-	--accent-dark: #000d8a;
-	--black: 15, 18, 25;
-	--gray: 96, 115, 159;
-	--gray-light: 229, 233, 240;
-	--gray-dark: 34, 41, 57;
-	--bg: 255, 255, 255;
-	--gray-gradient: rgba(var(--gray-light), 50%), rgb(var(--bg));
-	--box-shadow:
-		0 2px 6px rgba(var(--gray), 25%), 0 8px 24px rgba(var(--gray), 33%),
-		0 16px 32px rgba(var(--gray), 33%);
+	/* palette (RGB triplets so they can be used with alpha) */
+	--ink: 12, 12, 12;
+	--paper: 255, 255, 255;
+	--black: 12, 12, 12; /* 제목 */
+	--gray-dark: 38, 38, 38; /* 본문 */
+	--gray: 112, 112, 112; /* 보조 텍스트 */
+	--gray-light: 228, 228, 228; /* 구분선 */
+	--soft: 246, 246, 245; /* 옅은 면 */
+	--bg: var(--paper);
+	--accent: rgb(var(--ink));
+	--accent-dark: rgb(var(--ink));
+
+	--radius: 6px;
 	--font-sans:
-		-apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Segoe UI', 'Noto Sans KR',
-		'Malgun Gothic', Roboto, Helvetica, Arial, sans-serif;
+		'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
+		'Noto Sans KR', 'Malgun Gothic', 'Segoe UI', Roboto, sans-serif;
+	--font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+	--font-mono: var(--font-d2coding), ui-monospace, SFMono-Regular, monospace;
 }
-:root[data-theme='dark'] {
-	--accent: #7b93ff;
-	--accent-dark: #b7c4ff;
-	--black: 237, 240, 246;
-	--gray: 148, 163, 196;
-	--gray-light: 45, 51, 66;
-	--gray-dark: 224, 228, 238;
-	--bg: 13, 15, 22;
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
 }
 html {
 	background: rgb(var(--bg));
+	-webkit-text-size-adjust: 100%;
 }
 body {
 	font-family: var(--font-sans);
 	margin: 0;
 	padding: 0;
 	text-align: left;
-	background: linear-gradient(var(--gray-gradient)) no-repeat;
-	background-color: rgb(var(--bg));
-	background-size: 100% 600px;
+	background: rgb(var(--bg));
 	word-wrap: break-word;
 	overflow-wrap: break-word;
+	word-break: keep-all;
 	color: rgb(var(--gray-dark));
-	font-size: 16px;
-	line-height: 1.65;
-	transition: background-color 0.2s ease, color 0.2s ease;
+	font-size: 16.5px;
+	line-height: 1.8;
+	letter-spacing: -0.005em;
+	-webkit-font-smoothing: antialiased;
+}
+::selection {
+	background: rgb(var(--ink));
+	color: rgb(var(--paper));
 }
 main {
 	width: 720px;
@@ -59,21 +64,24 @@ h3,
 h4,
 h5,
 h6 {
-	margin: 0 0 0.5rem 0;
+	margin: 0 0 0.6rem 0;
 	color: rgb(var(--black));
-	line-height: 1.3;
+	line-height: 1.35;
+	letter-spacing: -0.02em;
+	font-weight: 700;
 }
 h1 {
 	font-size: 2.1em;
+	letter-spacing: -0.03em;
 }
 h2 {
-	font-size: 1.65em;
+	font-size: 1.6em;
 }
 h3 {
-	font-size: 1.35em;
+	font-size: 1.3em;
 }
 h4 {
-	font-size: 1.15em;
+	font-size: 1.12em;
 }
 h5 {
 	font-size: 1em;
@@ -81,21 +89,18 @@ h5 {
 strong,
 b {
 	font-weight: 700;
+	color: rgb(var(--black));
 }
 a {
-	color: var(--accent);
+	color: rgb(var(--ink));
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
 }
 a:hover {
-	color: var(--accent);
+	text-decoration-thickness: 2px;
 }
 p {
-	margin-bottom: 1em;
-}
-.prose p {
-	margin: 0 0 0.75em;
-}
-.prose li > p {
-	margin: 0.2em 0;
+	margin: 0 0 1.25em;
 }
 textarea {
 	width: 100%;
@@ -104,44 +109,256 @@ textarea {
 input {
 	font-size: 16px;
 }
-table {
-	width: 100%;
-}
 img {
 	max-width: 100%;
 	height: auto;
-	border-radius: 8px;
+	border-radius: var(--radius);
 }
 code {
-	padding: 2px 5px;
-	background-color: rgb(var(--gray-light));
-	border-radius: 2px;
-	font-family: var(--font-d2coding), ui-monospace, monospace;
+	padding: 0.15em 0.4em;
+	background-color: rgb(var(--soft));
+	border: 1px solid rgb(var(--gray-light));
+	border-radius: 4px;
+	font-family: var(--font-mono);
+	font-size: 0.88em;
+	color: rgb(var(--black));
 }
 pre {
-	padding: 1.5em;
-	border-radius: 8px;
-	font-family: var(--font-d2coding), ui-monospace, monospace;
+	padding: 1.25em 1.5em;
+	border-radius: var(--radius);
+	font-family: var(--font-mono);
+	font-size: 0.9em;
+	line-height: 1.65;
+	overflow-x: auto;
 }
 pre > code {
 	all: unset;
 }
 blockquote {
-	border-left: 4px solid var(--accent);
-	padding: 0 0 0 20px;
 	margin: 0;
-	font-size: 1.333em;
+	padding: 0.2em 0 0.2em 1.2em;
+	border-left: 3px solid rgb(var(--ink));
+	color: rgb(var(--gray-dark));
 }
 hr {
 	border: none;
 	border-top: 1px solid rgb(var(--gray-light));
 }
+
+/* small uppercase label — "WRITING", "LATEST" 같은 머리표 */
+.eyebrow {
+	display: block;
+	margin: 0 0 0.9em 0;
+	color: rgb(var(--gray));
+	font-family: var(--font-mono);
+	font-size: 0.72rem;
+	font-weight: 700;
+	letter-spacing: 0.28em;
+	text-transform: uppercase;
+}
+
+/* ---------- article body (.prose) ---------- */
+
+.prose {
+	font-size: 1.02em;
+}
+.prose > * + * {
+	margin-top: 0;
+}
+.prose p {
+	margin: 0 0 1.25em;
+}
+.prose h2,
+.prose h3,
+.prose h4,
+.prose h5 {
+	margin-top: 2.4em;
+	margin-bottom: 0.8em;
+}
+.prose h2 {
+	padding-bottom: 0.4em;
+	border-bottom: 1px solid rgb(var(--gray-light));
+}
+.prose h3 {
+	margin-top: 2em;
+}
+.prose h4,
+.prose h5 {
+	margin-top: 1.7em;
+}
+.prose > h2:first-child,
+.prose > h3:first-child {
+	margin-top: 0.5em;
+}
+.prose ul,
+.prose ol {
+	margin: 0 0 1.4em;
+	padding-left: 1.4em;
+}
+.prose li {
+	margin: 0.35em 0;
+	padding-left: 0.2em;
+}
+.prose li > ul,
+.prose li > ol {
+	margin: 0.35em 0 0.5em;
+}
+.prose li > p {
+	margin: 0.3em 0;
+}
+.prose li::marker {
+	color: rgb(var(--gray));
+}
+.prose pre,
+.prose blockquote,
+.prose .table-wrap,
+.prose details {
+	margin: 1.6em 0;
+}
+.prose blockquote p:last-child {
+	margin-bottom: 0;
+}
+.prose hr {
+	margin: 2.8em 0;
+}
+.prose details {
+	padding: 0.8em 1.1em;
+	border: 1px solid rgb(var(--gray-light));
+	border-radius: var(--radius);
+}
+.prose summary {
+	cursor: pointer;
+	font-weight: 600;
+	color: rgb(var(--black));
+}
+
+/* ---------- tables: 선과 격자가 보이도록 ---------- */
+
+.table-wrap {
+	width: 100%;
+	overflow-x: auto;
+	border: 1px solid rgba(var(--ink), 0.85);
+	border-radius: var(--radius);
+}
+table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.93em;
+	line-height: 1.6;
+}
+.table-wrap > table {
+	margin: 0;
+}
+th,
+td {
+	padding: 0.65em 0.95em;
+	border: 1px solid rgb(var(--gray-light));
+	text-align: left;
+	vertical-align: top;
+}
+th {
+	background: rgb(var(--ink));
+	color: rgb(var(--paper));
+	font-weight: 600;
+	white-space: nowrap;
+	border-color: rgb(var(--ink));
+}
+th + th {
+	border-left-color: rgba(var(--paper), 0.25);
+}
+tbody tr:nth-child(even) td {
+	background: rgb(var(--soft));
+}
+/* wrapper가 바깥 테두리를 맡으므로 가장자리 선은 지운다 */
+.table-wrap tr > :first-child {
+	border-left: none;
+}
+.table-wrap tr > :last-child {
+	border-right: none;
+}
+.table-wrap thead tr:first-child > *,
+.table-wrap table > tbody:first-child tr:first-child > * {
+	border-top: none;
+}
+.table-wrap tbody tr:last-child > * {
+	border-bottom: none;
+}
+td code {
+	white-space: nowrap;
+}
+
+/* ---------- lecture index (강의 목차) ---------- */
+
+.lecture-list,
+.prose .lecture-list {
+	list-style: none;
+	margin: 1.5em 0 2em;
+	padding: 0;
+	border-top: 1px solid rgb(var(--ink));
+}
+.prose .lecture-list li {
+	margin: 0;
+	padding: 0;
+	border-bottom: 1px solid rgb(var(--gray-light));
+}
+.lecture-item {
+	display: grid;
+	grid-template-columns: 8em minmax(0, 1fr);
+	gap: 1.5em;
+	padding: 1.3em 0;
+	color: inherit;
+	text-decoration: none;
+}
+.lecture-item .l-date {
+	padding-top: 0.15em;
+	color: rgb(var(--gray));
+	font-family: var(--font-mono);
+	font-size: 0.8em;
+	letter-spacing: 0.02em;
+}
+.lecture-item .l-body {
+	display: flex;
+	flex-direction: column;
+	gap: 0.35em;
+}
+.lecture-item .l-title {
+	color: rgb(var(--black));
+	font-weight: 700;
+	font-size: 1.08em;
+	line-height: 1.45;
+}
+.lecture-item .l-desc {
+	color: rgb(var(--gray));
+	font-size: 0.93em;
+	line-height: 1.7;
+}
+a.lecture-item:hover .l-title {
+	text-decoration: underline;
+	text-underline-offset: 0.2em;
+}
+span.lecture-item .l-title {
+	color: rgb(var(--gray));
+	font-weight: 600;
+}
+@media (max-width: 640px) {
+	.lecture-item {
+		grid-template-columns: 1fr;
+		gap: 0.3em;
+	}
+}
+
 @media (max-width: 720px) {
 	body {
-		font-size: 15px;
+		font-size: 15.5px;
 	}
 	main {
 		padding: 1em;
+	}
+	h1 {
+		font-size: 1.75em;
+	}
+	h2 {
+		font-size: 1.4em;
 	}
 }
 
@@ -153,12 +370,17 @@ hr {
 	height: 1px;
 	width: 1px;
 	overflow: hidden;
-	/* IE6, IE7 - a 0 height clip, off to the bottom right of the visible 1px box */
 	clip: rect(1px 1px 1px 1px);
-	/* maybe deprecated but we need to support legacy browsers */
 	clip: rect(1px, 1px, 1px, 1px);
-	/* modern browsers, clip-path works inwards from each corner */
 	clip-path: inset(50%);
-	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
 	white-space: nowrap;
+}
+
+.lecture-count {
+	margin: 0 0 0.6em;
+	color: rgb(var(--gray));
+	font-size: 0.95em;
+}
+.lecture-count + .lecture-list {
+	margin-top: 0;
 }
