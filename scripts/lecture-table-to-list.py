@@ -3,6 +3,7 @@
 - 태그 열은 버린다.
 - 각 행: 하위 페이지의 날짜 + 제목 + 설명(제목과 같으면 생략).
 - 링크가 없는 행(하위 페이지가 없는 항목)은 링크 없이 제목만 둔다.
+- 표 위의 굵은 DB 이름은 "전체 N개의 강의 노트"로 바꾸고, 행이 없는 빈 표는 지운다.
 
 usage: python3 scripts/lecture-table-to-list.py <blog md> [...]
 """
@@ -67,7 +68,19 @@ def convert(path):
                 first = lines[i].strip().strip('|').split(' | ')[0] if ' | ' in lines[i] else lines[i].strip()[1:-1]
                 items.append(cell_to_item(first))
                 i += 1
-            out.append('<ul class="lecture-list">\n' + '\n'.join(items) + '\n</ul>')
+            # 표 바로 위의 굵은 DB 이름(**...**)은 "전체 N개의 강의 노트"로 바꾼다
+            while out and out[-1] == '':
+                out.pop()
+            if out and re.match(r'^\*\*.*\*\*$', out[-1]):
+                out.pop()
+                while out and out[-1] == '':
+                    out.pop()
+            if out:
+                out.append('')
+            if items:
+                out.append(f'<p class="lecture-count">전체 {len(items)}개의 강의 노트</p>')
+                out.append('')
+                out.append('<ul class="lecture-list">\n' + '\n'.join(items) + '\n</ul>')
             changed = True
             continue
         out.append(lines[i])
