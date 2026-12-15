@@ -1,7 +1,7 @@
 ---
 title: "[프로그래머스] 문자열 내 p와 y의 개수"
 description: "문자열을 모두 소문자로 변환"
-pubDate: '2025-01-22'
+pubDate: '2024-08-17'
 tags: ["Programmers"]
 ---
 ### 문제 풀이 흐름

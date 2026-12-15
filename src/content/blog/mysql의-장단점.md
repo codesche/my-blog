@@ -1,7 +1,7 @@
 ---
 title: "MySQL의 장단점"
 description: "MySQL은 높은 성능을 제공하며, 데이터베이스의 확장이 용이"
-pubDate: '2025-01-22'
+pubDate: '2024-06-28'
 tags: ["MySQL"]
 ---
 ## ***장점***

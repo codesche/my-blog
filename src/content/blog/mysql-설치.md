@@ -1,7 +1,7 @@
 ---
 title: "mysql 설치"
 description: "docker를 활용하여 mysql 설치"
-pubDate: '2025-01-22'
+pubDate: '2024-07-23'
 tags: ["MySQL"]
 ---
 **참고링크:**

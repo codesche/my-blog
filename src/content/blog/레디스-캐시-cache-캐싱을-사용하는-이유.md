@@ -1,7 +1,7 @@
 ---
 title: "레디스 캐시(Cache) + 캐싱을 사용하는 이유"
 description: "Redis Cache는 Redis에서 제공하는 캐시 관리 기능"
-pubDate: '2025-01-22'
+pubDate: '2024-10-20'
 tags: ["Redis"]
 ---
 > 💡 **참고링크:**

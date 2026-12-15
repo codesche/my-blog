@@ -1,7 +1,7 @@
 ---
 title: "[Java] 배열"
 description: "동일한 타입의 데이터를 여러 개 저장할 수 있는 고정된 크기의 자료구조"
-pubDate: '2025-01-22'
+pubDate: '2024-06-23'
 tags: ["Algorithm"]
 ---
 ### **배열(Array)**

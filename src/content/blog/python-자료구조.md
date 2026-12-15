@@ -1,7 +1,7 @@
 ---
 title: "[Python] 자료구조"
 description: "배열 (array)"
-pubDate: '2025-01-22'
+pubDate: '2024-06-27'
 tags: ["Algorithm"]
 ---
 - 자료구조의 분류

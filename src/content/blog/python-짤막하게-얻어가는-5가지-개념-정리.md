@@ -1,7 +1,7 @@
 ---
 title: "[Python] 짤막하게 얻어가는 5가지 개념 정리"
 description: "괄호만 활용하면 string과 number를 함께 활용하는 상황에서도 훨씬 편하게 작성이 가능함"
-pubDate: '2025-01-22'
+pubDate: '2024-07-09'
 tags: ["Algorithm"]
 ---
 1. f-string

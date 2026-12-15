@@ -1,7 +1,7 @@
 ---
 title: "mysql 설정 및 원격접속 방법"
 description: "mysql 설정 및 원격접속 방법"
-pubDate: '2025-01-22'
+pubDate: '2024-10-11'
 tags: ["MySQL"]
 ---
 ```bash
