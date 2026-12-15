@@ -2,14 +2,48 @@
 import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
-import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
+import PostList from '../components/PostList.astro';
 import SidebarShell from '../components/SidebarShell.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { slugifyTag } from '../utils/tags';
 
-const posts = (await getCollection('blog'))
-	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
-	.slice(0, 25);
+const all = await getCollection('blog');
+const posts = [...all].sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 25);
+const notes = await getCollection('notes');
+const projects = (await getCollection('project')).filter((p) => !p.id.includes('/'));
+const essays = all.filter((p) => p.data.tags.includes('Essay'));
+
+const sections = [
+	{
+		no: '01',
+		href: '/writing',
+		title: 'Writing',
+		body: '공부하며 정리한 개발 글과 강의 노트를 카테고리별로 모았습니다.',
+		meta: `${all.length}편 · 하위 노트 ${notes.length}개`,
+	},
+	{
+		no: '02',
+		href: '/project',
+		title: 'Project',
+		body: '협업·개인 프로젝트에서 무엇을 만들고 어떤 문제를 풀었는지 기록합니다.',
+		meta: `${projects.length}개 프로젝트`,
+	},
+	{
+		no: '03',
+		href: `/writing/tags/${slugifyTag('Essay')}`,
+		title: 'Essay',
+		body: '개발을 시작하고 일하면서 겪은 일들을 글로 남겼습니다.',
+		meta: `${essays.length}편`,
+	},
+	{
+		no: '04',
+		href: '/about',
+		title: 'About me',
+		body: '경력, 프로젝트, 기술 스택, 교육과 수상 이력을 한 페이지에 정리했습니다.',
+		meta: '이력 요약',
+	},
+];
 ---
 
 <!doctype html>
@@ -17,196 +51,191 @@ const posts = (await getCollection('blog'))
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
 		<style>
+			.hero {
+				background: rgb(var(--ink));
+				color: rgba(var(--paper), 0.72);
+			}
+			.hero-inner {
+				max-width: 1180px;
+				margin: 0 auto;
+				padding: 6.5em 1.75em 6em;
+				text-align: center;
+			}
+			.hero .eyebrow {
+				color: rgba(var(--paper), 0.55);
+				margin-bottom: 1.6em;
+			}
+			.hero h1 {
+				margin: 0 0 0.7em;
+				color: rgb(var(--paper));
+				font-size: clamp(2em, 4.4vw, 3.1em);
+				letter-spacing: -0.035em;
+				line-height: 1.25;
+			}
+			.hero .sub {
+				max-width: 36em;
+				margin: 0 auto;
+				font-size: 1.05em;
+				line-height: 1.85;
+			}
+			.cards {
+				display: grid;
+				grid-template-columns: repeat(4, minmax(0, 1fr));
+				gap: 1em;
+				margin: 4em 0 0;
+				padding: 0;
+				list-style: none;
+				text-align: left;
+			}
+			.card {
+				display: flex;
+				flex-direction: column;
+				height: 100%;
+				padding: 1.9em 1.7em 1.7em;
+				border: 1px solid rgba(var(--paper), 0.14);
+				border-radius: 14px;
+				background: #161616;
+				color: rgba(var(--paper), 0.68);
+				text-decoration: none;
+				transition:
+					border-color 0.2s ease,
+					background-color 0.2s ease;
+			}
+			.card:hover {
+				border-color: rgba(var(--paper), 0.5);
+				background: #1c1c1c;
+			}
+			.card .no {
+				color: rgba(var(--paper), 0.4);
+				font-family: var(--font-mono);
+				font-size: 0.78em;
+				letter-spacing: 0.15em;
+			}
+			.card h2 {
+				margin: 1.4em 0 0.6em;
+				color: rgb(var(--paper));
+				font-size: 1.3em;
+			}
+			.card p {
+				flex: 1;
+				margin: 0 0 1.4em;
+				font-size: 0.95em;
+				line-height: 1.8;
+			}
+			.card .meta {
+				display: flex;
+				justify-content: space-between;
+				padding-top: 1em;
+				border-top: 1px solid rgba(var(--paper), 0.12);
+				color: rgba(var(--paper), 0.5);
+				font-family: var(--font-mono);
+				font-size: 0.75em;
+				letter-spacing: 0.04em;
+			}
+			.card:hover .arrow {
+				color: rgb(var(--paper));
+			}
 			.intro {
-				margin-bottom: 3em;
+				margin-bottom: 3.5em;
 			}
-			.eyebrow {
-				display: inline-block;
-				margin: 0 0 1em 0;
-				padding: 0.35em 0.9em;
-				border: 1px solid rgb(var(--gray-light));
-				border-radius: 999px;
-				background: rgb(var(--gray-light) / 0.4);
-				color: rgb(var(--gray-dark));
-				font-size: 0.85em;
-			}
-			.intro h1 {
-				margin: 0 0 0.9em 0;
+			.intro h2 {
+				margin: 0 0 0.9em;
+				font-size: 1.6em;
 			}
 			.lede {
 				max-width: 640px;
+				margin: 0;
 				color: rgb(var(--gray-dark));
-				line-height: 1.8;
+				line-height: 1.95;
 			}
-			.about-card {
-				display: flex;
-				flex-direction: column;
-				gap: 0.35em;
-				max-width: 640px;
-				margin-top: 1.5em;
-				padding: 1em 1.25em;
-				border: 1px solid rgb(var(--gray-light));
-				border-radius: 10px;
-				color: inherit;
-				text-decoration: none;
-				transition:
-					border-color 0.15s ease,
-					transform 0.15s ease;
-			}
-			.about-card:hover {
-				border-color: var(--accent);
-				transform: translateY(-2px);
-			}
-			.about-title {
-				font-weight: 700;
-				color: rgb(var(--black));
-			}
-			.about-card:hover .about-title {
-				color: var(--accent);
-			}
-			.about-desc {
-				color: rgb(var(--gray-dark));
-				font-size: 0.95em;
+			.lede + .lede {
+				margin-top: 1em;
 			}
 			.section-head {
 				display: flex;
 				align-items: baseline;
 				justify-content: space-between;
 				gap: 1em;
-				margin-bottom: 0.5em;
+				margin-bottom: 1em;
 			}
 			.section-head h2 {
 				margin: 0;
-				font-size: 1.3em;
+				font-size: 1.6em;
 			}
 			.all-posts {
 				flex-shrink: 0;
-				color: rgb(var(--gray));
-				font-size: 0.9em;
-				text-decoration: none;
-			}
-			.all-posts:hover {
-				color: var(--accent);
-			}
-			.post-list {
-				list-style: none;
-				margin: 0;
-				padding: 0;
-			}
-			.post-list li {
-				border-bottom: 1px solid rgb(var(--gray-light));
-			}
-			.post-list li:last-child {
-				border-bottom: none;
-			}
-			.post-card {
-				display: flex;
-				gap: 1.5em;
-				padding: 1.25em 0;
-				color: inherit;
-				text-decoration: none;
-			}
-			.post-card .date {
-				flex: 0 0 130px;
-				padding-top: 0.2em;
-				color: rgb(var(--gray));
-				font-size: 0.85em;
-			}
-			.post-card .content {
-				flex: 1;
-				min-width: 0;
-				display: flex;
-				flex-direction: column;
-				gap: 0.4em;
-			}
-			.post-card .title {
-				font-weight: 700;
-				font-size: 1.15em;
-				color: rgb(var(--black));
-			}
-			.post-card:hover .title {
-				color: var(--accent);
-			}
-			.post-card .desc {
 				color: rgb(var(--gray-dark));
-				font-size: 0.95em;
-				line-height: 1.6;
+				font-size: 0.9em;
 			}
-			.post-card .tags {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 0.6em;
-				margin-top: 0.2em;
-			}
-			.post-card .tag {
-				color: rgb(var(--gray));
-				font-size: 0.75em;
-				letter-spacing: 0.03em;
-				text-transform: uppercase;
-			}
-			@media (max-width: 640px) {
-				.post-card {
-					flex-direction: column;
-					gap: 0.5em;
+			@media (max-width: 1000px) {
+				.cards {
+					grid-template-columns: repeat(2, minmax(0, 1fr));
 				}
-				.post-card .date {
-					flex: none;
-					padding-top: 0;
+			}
+			@media (max-width: 560px) {
+				.hero-inner {
+					padding: 4em 1.25em;
+				}
+				.cards {
+					grid-template-columns: 1fr;
 				}
 			}
 		</style>
 	</head>
 	<body>
 		<Header />
-		<SidebarShell showActive={false}>
-			<section class="intro">
-				<p class="eyebrow">Home</p>
-				<h1>codesche</h1>
-				<p class="lede">
-					안녕하세요, codesche입니다.<br />
-					입출력의 결과가 확실하게 나타나는 개발에 매력을 느껴 개발의 길을 걷고 있습니다.
-					언제나 배움에 충실하고 무한한 성장을 할 수 있는 워라밸을 지향하며 책임과 자유를
-					중시하는 개발자로서 다양한 경험을 통해 쌓은 지식과 노하우를 공유하고 있습니다. 내가
-					알고 있는 지식과 정보를 쉽게 전달하기 위해 노력합니다.<br />
-					개발과 엔지니어링을 모두 잘하고 싶은 차세대 올라운더를 지향하고 있습니다.
+		<section class="hero">
+			<div class="hero-inner">
+				<span class="eyebrow">codesche · dev log</span>
+				<h1>배운 것을 정리하고,<br />정리한 것을 공유합니다</h1>
+				<p class="sub">
+					개발과 엔지니어링을 모두 잘하고 싶은 백엔드 개발자의 기록입니다. 공부한 내용, 프로젝트,
+					일하며 겪은 일을 이곳에 남깁니다.
 				</p>
-				<a class="about-card" href="/about">
-					<span class="about-title">About me →</span>
-					<span class="about-desc">
-						경력, 프로젝트, 기술 스택, 교육과 수상 이력을 한 페이지에 정리했습니다.
-					</span>
-				</a>
-			</section>
-
-			<section>
-				<div class="section-head">
-					<h2>Latest Writing</h2>
-					<a class="all-posts" href="/writing">All posts →</a>
-				</div>
-				<ul class="post-list">
+				<ul class="cards">
 					{
-						posts.map((post) => (
+						sections.map((s) => (
 							<li>
-								<a class="post-card" href={`/writing/${post.id}/`}>
-									<span class="date">
-										<FormattedDate date={post.data.pubDate} />
-									</span>
-									<span class="content">
-										<span class="title">{post.data.title}</span>
-										<span class="desc">{post.data.description}</span>
-										{post.data.tags.length > 0 && (
-											<span class="tags">
-												{post.data.tags.map((tag) => (
-													<span class="tag">{tag}</span>
-												))}
-											</span>
-										)}
+								<a class="card" href={s.href}>
+									<span class="no">{s.no}</span>
+									<h2>{s.title}</h2>
+									<p>{s.body}</p>
+									<span class="meta">
+										<span>{s.meta}</span>
+										<span class="arrow" aria-hidden="true">
+											→
+										</span>
 									</span>
 								</a>
 							</li>
 						))
 					}
 				</ul>
+			</div>
+		</section>
+
+		<SidebarShell showActive={false}>
+			<section class="intro">
+				<span class="eyebrow">Hello</span>
+				<h2>안녕하세요, codesche입니다.</h2>
+				<p class="lede">
+					입출력의 결과가 확실하게 나타나는 개발에 매력을 느껴 개발의 길을 걷고 있습니다. 언제나
+					배움에 충실하고 무한한 성장을 할 수 있는 워라밸을 지향하며, 책임과 자유를 중시하는
+					개발자로서 다양한 경험을 통해 쌓은 지식과 노하우를 공유하고 있습니다.
+				</p>
+				<p class="lede">
+					내가 알고 있는 지식과 정보를 쉽게 전달하기 위해 노력합니다. 개발과 엔지니어링을 모두 잘하고
+					싶은 차세대 올라운더를 지향하고 있습니다.
+				</p>
+			</section>
+
+			<section>
+				<span class="eyebrow">Latest</span>
+				<div class="section-head">
+					<h2>최근 글</h2>
+					<a class="all-posts" href="/writing">전체 글 보기 →</a>
+				</div>
+				<PostList posts={posts} />
 			</section>
 		</SidebarShell>
 		<Footer />

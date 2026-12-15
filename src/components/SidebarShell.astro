@@ -24,16 +24,16 @@ const { activeTag, showActive = true } = Astro.props;
 		grid-template-columns: 220px minmax(0, 1fr) 220px;
 		gap: 2.5em;
 		width: auto;
-		max-width: none;
-		margin: 0;
-		padding: 3em 1em;
+		max-width: 1400px;
+		margin: 0 auto;
+		padding: 3.5em 1.75em;
 	}
 	.sidebar {
 		position: sticky;
-		top: 2em;
+		top: 6em;
 		align-self: start;
 		/* scrolls on its own, independent of the page */
-		max-height: calc(100vh - 4em);
+		max-height: calc(100vh - 7.5em);
 		overflow-y: auto;
 		overscroll-behavior: contain;
 		padding-right: 0.4em;

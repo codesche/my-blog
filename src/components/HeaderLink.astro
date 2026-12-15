@@ -9,16 +9,26 @@ const subpath = pathname.match(/[^\/]+/g);
 const isActive = href === pathname || href === '/' + (subpath?.[0] || '');
 ---
 
-<a href={href} class:list={[className, { active: isActive }]} {...props}>
+<a href={href} class:list={[className, { active: isActive }]} aria-current={isActive ? 'page' : undefined} {...props}>
 	<slot />
 </a>
 <style>
 	a {
+		position: relative;
 		display: inline-block;
 		text-decoration: none;
 	}
 	a.active {
-		font-weight: bolder;
-		text-decoration: underline;
+		color: rgb(var(--ink)) !important;
+		font-weight: 700;
+	}
+	a.active::after {
+		content: '';
+		position: absolute;
+		left: 0.8em;
+		right: 0.8em;
+		bottom: -0.1em;
+		height: 2px;
+		background: rgb(var(--ink));
 	}
 </style>
