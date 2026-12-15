@@ -151,7 +151,7 @@ erDiagram
 | 확장 모듈 | 제한적 | PostGIS, TimescaleDB 등 풍부한 확장 |
 | Foreign Data Wrapper (FDW) | X | 다른 DB, API까지 연결 가능 |
 
-> PostgreSQL은 “확장 가능한 DB”로서, **AI·분석·GIS·시계열 데이터베이스로 활용**할 ****수 있다.
+> PostgreSQL은 “확장 가능한 DB”로서, **AI·분석·GIS·시계열 데이터베이스로 활용**할 수 있다.
 
 ## 실무 활용 가이드
 

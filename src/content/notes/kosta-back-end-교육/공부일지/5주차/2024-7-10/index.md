@@ -208,7 +208,6 @@ public class ForExample2 {
         }
     }
 }
-****
 ```
 
 - 구구단

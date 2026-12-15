@@ -256,7 +256,7 @@ gemini.api.key=YOUR_GEMINI_API_KEY
 gemini.api.url=https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent
 ```
 
-**주의:** 실제 API 키를 코드나 설정 파일에 직접 노출하는 것은 보안상 좋지 않다. 환경 변수나 외부 설정 관리 도구를 사용하는 것이 좋다. ****
+**주의:** 실제 API 키를 코드나 설정 파일에 직접 노출하는 것은 보안상 좋지 않다. 환경 변수나 외부 설정 관리 도구를 사용하는 것이 좋다.
 
 **(3) [`ChatHandler.java`](http://ChatHandler.java) 수정**
 

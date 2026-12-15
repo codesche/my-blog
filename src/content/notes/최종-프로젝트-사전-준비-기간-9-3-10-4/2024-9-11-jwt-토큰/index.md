@@ -7,7 +7,7 @@ tags: []
 > 💡 **JWT 토큰 내용 및 코드 정리**
 
 토큰 관련 내용 참고링크:
-****[https://www.notion.so/quiettcoding/JWT-3a06bca2e42248dd855d7bf4c8bea28a](/writing/블로그-전체-게시물-정리/notes/backend/springboot/jwt-토큰의-활용-및-특징/))
+[https://www.notion.so/quiettcoding/JWT-3a06bca2e42248dd855d7bf4c8bea28a](/writing/블로그-전체-게시물-정리/notes/backend/springboot/jwt-토큰의-활용-및-특징/))
 
 ## JWT 토큰 발행 절차
 

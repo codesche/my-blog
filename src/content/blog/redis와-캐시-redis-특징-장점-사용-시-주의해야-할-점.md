@@ -21,7 +21,7 @@ tags: ["Redis"]
 
 ![](./assets/redis와-캐시-redis-특징-장점-사용-시-주의해야-할-점/image-01.png)
 
-**Dynamic Programming**의 ****앞글자를 따서 DP라고 하는데 이 DP에서는 이전의 값을 저장할 때 캐시의 역할을 사용한다. 
+**Dynamic Programming**의 앞글자를 따서 DP라고 하는데 이 DP에서는 이전의 값을 저장할 때 캐시의 역할을 사용한다.
 
 ![](./assets/redis와-캐시-redis-특징-장점-사용-시-주의해야-할-점/image-02.png)
 
