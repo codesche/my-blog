@@ -384,3 +384,16 @@ span.lecture-item .l-title {
 .lecture-count + .lecture-list {
 	margin-top: 0;
 }
+
+/* "^"로 위 칸과 합친 셀: 줄무늬 배경을 끊지 않도록 흰 바탕 + 세로 가운데 */
+td.merged {
+	vertical-align: middle;
+	background: rgb(var(--paper)) !important;
+}
+.prose blockquote > :last-child {
+	margin-bottom: 0;
+}
+.prose blockquote ul,
+.prose blockquote ol {
+	margin-top: 0.4em;
+}
