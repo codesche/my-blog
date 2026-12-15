@@ -8,7 +8,7 @@
 
 ## Career
 
-- **[2026.10 ~ 현재]** **`네오소프트뱅크`** - EMR 개발자
+- **[2026.10 ~ 현재]** [**`네오소프트뱅크`**](https://www.neochart.co.kr/) - EMR 개발자
 - **[2026.06 ~ 현재]** [**`패스트캠퍼스`**](https://fastcampus.co.kr/event_online_couponpack_2607) - 대기업 AI 강화교육 임직원 대상 코칭 및 보조
 - **[2025.12 ~ 2026.05][`휴니버스글로벌`](https://huniverse.co.kr/)** - PHIS 사업부 운영팀 개발자
 - **[2023.05 ~ 2024.05]** [**`Dmove`**](https://www.dmove.co.kr/main) - Atlassian Solution Engineer
