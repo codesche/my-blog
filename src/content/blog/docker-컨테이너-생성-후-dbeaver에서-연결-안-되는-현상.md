@@ -1,7 +1,7 @@
 ---
 title: "docker 컨테이너 생성 후 DBeaver에서 연결 안 되는 현상"
 description: "docker-compose.yml 파일을 활용하여 Docker container와 image를 만들었는데 DBeaver 에서 DB 연결이 제대로 되지 않는 문제가 있는 경우 다음과 같이 진행한다."
-pubDate: '2025-01-22'
+pubDate: '2024-09-25'
 tags: ["Docker"]
 ---
 

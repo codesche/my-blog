@@ -1,7 +1,7 @@
 ---
 title: "docker 컨테이너 파일 이동 및 sql 파일 적용"
 description: "MySQL 서비스 컨테이너 ID 값 확인 (해당 컨테이너 ID)"
-pubDate: '2025-01-22'
+pubDate: '2024-07-28'
 tags: ["Docker"]
 ---
 **참고:**

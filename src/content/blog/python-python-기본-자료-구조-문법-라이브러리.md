@@ -1,7 +1,7 @@
 ---
 title: "[Python] python 기본 자료 구조 & 문법 + 라이브러리"
 description: "아래는 나누기 관련 사용 방법입니다."
-pubDate: '2025-01-22'
+pubDate: '2024-07-01'
 tags: ["Algorithm"]
 ---
 

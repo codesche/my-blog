@@ -1,7 +1,7 @@
 ---
 title: "[Java] Java 알고리즘 최적화"
 description: "입력을 받기 위해서는 Scanner보다 BufferedReader를 사용하는 것이 좋다."
-pubDate: '2025-01-22'
+pubDate: '2024-11-15'
 tags: ["Algorithm"]
 ---
 

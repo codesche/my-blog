@@ -1,7 +1,7 @@
 ---
 title: "docker container 통한 mysql 실행"
 description: "docker container 통한 mysql 실행"
-pubDate: '2025-01-22'
+pubDate: '2024-08-05'
 tags: ["Docker"]
 ---
 ## docker mysql setting

@@ -1,7 +1,7 @@
 ---
 title: "[Python] 컴프리핸션"
 description: "[Python] 컴프리핸션"
-pubDate: '2025-01-22'
+pubDate: '2024-07-10'
 tags: ["Algorithm"]
 ---
 ```python
