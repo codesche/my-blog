@@ -16,8 +16,8 @@ from urllib.parse import unquote
 
 PROP_KEYS = ("태그", "게시일", "생성 일시", "생성일", "최종 편집 일시", "GitHub 링크")
 KO_DATE = re.compile(r"(\d{4})년 (\d{1,2})월 (\d{1,2})일")
-IMG = re.compile(r"!\[([^\]]*)\]\(([^)]+)\)")
-MD_LINK = re.compile(r"(?<!!)\[([^\]]+)\]\(([^)]+?\.md)\)")
+IMG = re.compile(r"!\[([^\]]*)\]\(((?:[^()\s]|\([^()\s]*\))+)\)")
+MD_LINK = re.compile(r"(?<!!)\[([^\]]+)\]\(((?:[^()\s]|\([^()\s]*\))+?\.md)\)")
 NOTION_ID = re.compile(r"\s[0-9a-f]{32}$")
 
 
@@ -101,6 +101,7 @@ def main():
     ap.add_argument("src")
     ap.add_argument("repo")
     ap.add_argument("--slug")
+    ap.add_argument("--linkmap", help="JSON file: notion page id -> slug")
     a = ap.parse_args()
 
     src = Path(a.src)
@@ -138,17 +139,29 @@ def main():
 
     # links to other Notion pages: keep text only (mapped in bulk run)
     unresolved = []
+    linkmap = json.loads(Path(a.linkmap).read_text()) if a.linkmap else {}
 
     def link(m):
-        unresolved.append(unquote(m.group(2)))
+        target = unquote(m.group(2))
+        pid = re.search(r"([0-9a-f]{32})\.md$", target)
+        if pid and pid.group(1) in linkmap:
+            return f"[{m.group(1)}](/writing/{linkmap[pid.group(1)]}/)"
+        unresolved.append(target)
         return m.group(1)
 
     body = MD_LINK.sub(link, body)
+    # soft line breaks inside list items: Notion exports them as a
+    # whitespace-only line + indented text; join with a hard break instead
+    body = re.sub(
+        r"(\n( *)(?:[-*+]|\d+\.) [^\n]+)\n[ \t]+\n(\2 {2,})(?![-*+] |\d+\. |```)",
+        lambda m: m.group(1) + "\\\n" + m.group(3),
+        body,
+    )
     body = re.sub(r"\n{3,}", "\n\n", body)
 
     pub = parse_date(props.get("게시일", "")) or parse_date(
         props.get("생성 일시", props.get("생성일", ""))
-    )
+    ) or parse_date(props.get("최종 편집 일시", ""))
     if not pub:
         sys.exit(f"no date for {src}")
     tags = [t.strip() for t in props.get("태그", "").split(",") if t.strip()]

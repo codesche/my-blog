@@ -149,8 +149,7 @@ public class ChatMessageDto {
 - **테스트에서도 안정적**
     - 값이 실수로 변경되는 오류를 차단할 수 있음
 - **JSON 직렬화/역직렬화와도 충돌이 없음**
-    - Spring, Jackson은 “**생성자 기반 바인딩**”을 지원하므로 final 키워드를
-        
+    - Spring, Jackson은 “**생성자 기반 바인딩**”을 지원하므로 final 키워드를\
         Builder, 생성자로 채워주는 데 문제가 없음
         
 
@@ -178,8 +177,7 @@ public class UserForm {
 특수 케이스에서는 final을 제거하는게 더 낫다.
 
 - **DTO에 데이터 채우는 과정이 점진적일 때**
-    - Large Excel 업로드를 순차적으로 변환해야 하는 경우 Setter 기반 가변 DTO가
-        
+    - Large Excel 업로드를 순차적으로 변환해야 하는 경우 Setter 기반 가변 DTO가\
         더 자연스러울 수 있다.
         
 
