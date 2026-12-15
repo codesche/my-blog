@@ -157,7 +157,7 @@ jobs:
 docker 주소:
 https://docs.docker.com/engine/install/ubuntu/
 
-HOST=3.35.219.146
+HOST=<EC2_PUBLIC_IP>
 USERNAME=ubuntu
 KEY=my-blog
 JWT_KEY=mysecrethmsmysecrethmsmysecrethmsmysecret
@@ -170,7 +170,7 @@ KAKAO_KEY=SJNpFkzY7dXn7v7D6MrrMmXytWZUPpjn
 KAKAO_REDIRECT_URI=https://dodream.store/oauth/kakao
 
 MYSQL_USER=dodream
-MYSQL_PASSWORD=1234
+MYSQL_PASSWORD=<REDACTED>
 MYSQL_DATABASE=rest_blog-db
 TZ=Asia/Seoul
 SPRING_DATASOURCE_URL=jdbc:mysql://mysql-container:3306/rest_blog-db
@@ -334,7 +334,7 @@ public class WebMvcConfig implements WebMvcConfigurer {
 	public void addCorsMappings(CorsRegistry registry) {
 		registry
 			.addMapping("/**")
-			.allowedOrigins( "http://3.35.219.146", "http://dodream.store")
+			.allowedOrigins( "http://<EC2_PUBLIC_IP>", "http://dodream.store")
 			.allowedMethods("OPTIONS", "GET", "POST", "PUT", "PATCH", "DELETE");
 	}
 
@@ -469,7 +469,7 @@ public class WebSecurityConfig {
             config.setAllowedHeaders(Collections.singletonList("*"));
             config.setAllowedMethods(Collections.singletonList("*"));
             config.setAllowedOriginPatterns(Collections.singletonList("http://192.168.233.128"));
-            config.setAllowedOrigins(List.of("http://3.35.219.146", "http://dodream.store"));
+            config.setAllowedOrigins(List.of("http://<EC2_PUBLIC_IP>", "http://dodream.store"));
             config.setAllowCredentials(true);
             return config;
         };
@@ -563,7 +563,7 @@ ubuntu@ip-172-31-2-73:~$ sudo certbot --nginx -d dodream.store -d www.dodream.st
 ubuntu@ip-172-31-2-73:~$ sudo certbot --nginx -d dodream.store -d www.dodream.store
 Saving debug log to /var/log/letsencrypt/letsencrypt.log
 Enter email address (used for urgent renewal and security notices)
- (Enter 'c' to cancel): codesche@gmail.com
+ (Enter 'c' to cancel): user@example.com
 
 - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
 Please read the Terms of Service at

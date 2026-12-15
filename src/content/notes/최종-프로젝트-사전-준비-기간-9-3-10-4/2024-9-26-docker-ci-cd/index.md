@@ -213,9 +213,9 @@ ms@ubuntu:~/2024-kosta-project/back$ docker run \
 > -d \
 > --name mysql-container \
 > -p 3306:3306 \
-> -e MYSQL_ROOT_PASSWORD=1234 \
+> -e MYSQL_ROOT_PASSWORD=<REDACTED> \
 > -e MYSQL_USER=codesche \
-> -e MYSQL_PASSWORD=1234 \
+> -e MYSQL_PASSWORD=<REDACTED> \
 > -e MYSQL_DATABASE=rest_blog_db \
 > -e TZ=Asia/Seoul \
 > mysql
@@ -286,7 +286,7 @@ c647ffc00bdc   rest_shopping_jpa-network   bridge    loca
 ```bash
 docker build -t back-image .
 docker images
-docker run -d --name back-container -p 8080:8080 -e SPRING_DATASOURCE_URL=jdbc:mysql://mysql-container:3306/rest_blog_db -e SPRING_DATASOURCE_USERNAME=root -e SPRING_DATASOURCE_PASSWORD=1234 --network kosta-net back-image
+docker run -d --name back-container -p 8080:8080 -e SPRING_DATASOURCE_URL=jdbc:mysql://mysql-container:3306/rest_blog_db -e SPRING_DATASOURCE_USERNAME=root -e SPRING_DATASOURCE_PASSWORD=<REDACTED> --network kosta-net back-image
 ```
 
 ### Docker-compose yml 파일 생성 위한 초기화
@@ -440,9 +440,9 @@ services:
     image: mysql:8
     container_name: mysql-container
     environment:
-      - MYSQL_ROOT_PASSWORD=1234 
+      - MYSQL_ROOT_PASSWORD=<REDACTED>
       - MYSQL_USER=codesche 
-      - MYSQL_PASSWORD=1234 
+      - MYSQL_PASSWORD=<REDACTED>
       - MYSQL_DATABASE=rest_blog_db 
       - TZ=Asia/Seoul 
     ports:
@@ -458,7 +458,7 @@ services:
     environment:
       - SPRING_DATASOURCE_URL=jdbc:mysql://mysql-container:3306/rest_blog_db
       - SPRING_DATASOURCE_USERNAME=root
-      - SPRING_DATASOURCE_PASSWORD=1234
+      - SPRING_DATASOURCE_PASSWORD=<REDACTED>
     networks:
       - kosta-net
     depends_on:

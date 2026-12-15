@@ -81,7 +81,7 @@ OAuth를 사용하면 인증 서버에서 발급받은 토큰을 사용하여 �
     POST spring-authorization-server.example.com/token
     {
     	"client_id": "66a36b4c2",
-    	"client_secret": "aabb11dd44",
+    	"client_secret": "<REDACTED>",
     	"redirect_uri": "http://localhost:8080/myapp",
     	"grant_type": "authorization_code",
     	"code": "a1b2c3d4e5f6g7h90"

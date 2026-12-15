@@ -305,7 +305,7 @@ const GoogleLogin = () => {
                 // "given_name":"Minsung",
                 // "family_name":"HA",
                 // "picture":"https://lh3.googleusercontent.com/a/ACg8ocKsuif1zx11QSgpVnO1jmvcfr5STPrCPoEQ3GxXTkiFcAKzWg=s96-c",
-                // "email":"codesche@gmail.com","email_verified":true}
+                // "email":"user@example.com","email_verified":true}
                 private User generateOAuthUser(String accessToken) {
                     String userInfoURI = "https://www.googleapis.com/oauth2/v3/userinfo";
                     HttpHeaders headers = new HttpHeaders();
@@ -350,7 +350,7 @@ const GoogleLogin = () => {
                     HttpHeaders headers = new HttpHeaders();
                     headers.setContentType(MediaType.APPLICATION_FORM_URLENCODED);
                     String clientId = "<GOOGLE_CLIENT_ID>";
-                    String clientSecret = "<GOOGLE_CLIENT_SECRET>";
+                    String clientSecret = "<REDACTED>";
                     String redirectURI = "http://localhost:3000/oauth/google";
                     headers.setBasicAuth(clientId, clientSecret);
             
@@ -598,7 +598,7 @@ public class OAuthServiceImpl implements OAuthService {
     // "given_name":"Minsung",
     // "family_name":"HA",
     // "picture":"https://lh3.googleusercontent.com/a/ACg8ocKsuif1zx11QSgpVnO1jmvcfr5STPrCPoEQ3GxXTkiFcAKzWg=s96-c",
-    // "email":"codesche@gmail.com","email_verified":true}
+    // "email":"user@example.com","email_verified":true}
     private User generateOAuthUser(String accessToken, String provider) {
         // 설정 가져오기
         OAuth2Properties.Client client = oAuth2Properties.getClients().get(provider);

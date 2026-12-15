@@ -36,7 +36,7 @@ spring:
       enabled: true
 jwt:
   issuer: test123@gmail.com
-  secret_key: study-springboot
+  secret_key: <REDACTED>
 ```
 
 - 해당 값들을 변수로 접근하는 데 사용할 JwtProperties 작성

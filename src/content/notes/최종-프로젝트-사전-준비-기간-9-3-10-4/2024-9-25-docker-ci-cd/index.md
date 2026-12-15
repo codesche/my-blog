@@ -126,7 +126,7 @@ ENTRYPOINT [ "java", "-jar", "/app/app.jar" ]
 
 ```bash
 hms@ubuntu:~/Desktop/2024-docker-repository$ git config --global user.name codesche
-hms@ubuntu:~/Desktop/2024-docker-repository$ git config --global user.email codesche@gmail.com
+hms@ubuntu:~/Desktop/2024-docker-repository$ git config --global user.email user@example.com
 hms@ubuntu:~/Desktop/2024-docker-repository$ git config credential.helper store
 ```
 
@@ -247,7 +247,7 @@ docker pull mysql
 # container 실행
 hms@ubuntu:~/Desktop/2024-docker-repository/jpa_proj$ docker run -d \
 > --name mysql-container \
-> -e MYSQL_ROOT_PASSWORD=1234 \
+> -e MYSQL_ROOT_PASSWORD=<REDACTED> \
 > -e MYSQL_DATABASE=jpa_db \
 > -e MYSQL_USER=minsung \
 > -p 3306:3306 \
@@ -269,7 +269,7 @@ hms@ubuntu:~/Desktop/2024-docker-repository/jpa_proj$ docker run \
 > --name jpa-container \
 > -e SPRING_DATASOURCE_URL=jdbc:mysql://localhost:3306/jpa_db \
 > -e SPRING_DATASOURCE_USERNAME=root \
-> -e SPRING_DATASOURCE_PASSWORD=1234 \
+> -e SPRING_DATASOURCE_PASSWORD=<REDACTED> \
 > jpa-image
 
 ```
@@ -277,9 +277,9 @@ hms@ubuntu:~/Desktop/2024-docker-repository/jpa_proj$ docker run \
 - 통신을 위한 네트워크 브릿지 생성 후 실행 (백그라운드 실행 X)
 
 ```bash
-docker run -d --name mysql-container -e MYSQL_ROOT_PASSWORD=1234 -e MYSQL_DATABASE=jpa_db -e MYSQL_USER=inkyu -p 3306:3306 -e TZ=Asia/Seoul --network jpa-network mysql
+docker run -d --name mysql-container -e MYSQL_ROOT_PASSWORD=<REDACTED> -e MYSQL_DATABASE=jpa_db -e MYSQL_USER=inkyu -p 3306:3306 -e TZ=Asia/Seoul --network jpa-network mysql
 
-docker run -p 8080:8080 --name jpa-container -e SPRING_DATASOURCE_URL=jdbc:mysql://mysql-container:3306/jpa_db -e SPRING_DATASOURCE_USERNAME=root -e SPRING_DATASOURCE_PASSWORD=1234 --network jpa-network jpa-image
+docker run -p 8080:8080 --name jpa-container -e SPRING_DATASOURCE_URL=jdbc:mysql://mysql-container:3306/jpa_db -e SPRING_DATASOURCE_USERNAME=root -e SPRING_DATASOURCE_PASSWORD=<REDACTED> --network jpa-network jpa-image
 ```
 
 - 백그라운드 실행 (-d 추가)
@@ -287,7 +287,7 @@ docker run -p 8080:8080 --name jpa-container -e SPRING_DATASOURCE_URL=jdbc:mysql
 ```bash
 hms@ubuntu:~/Desktop/2024-docker-repository/jpa_proj$ docker rm jpa-container
 jpa-container
-hms@ubuntu:~/Desktop/2024-docker-repository/jpa_proj$ docker run -p 8080:8080 --name jpa-container -e SPRING_DATASOURCE_URL=jdbc:mysql://mysql-container:3306/jpa_db -e SPRING_DATASOURCE_USERNAME=root -e SPRING_DATASOURCE_PASSWORD=1234 --network jpa-network -d jpa-image
+hms@ubuntu:~/Desktop/2024-docker-repository/jpa_proj$ docker run -p 8080:8080 --name jpa-container -e SPRING_DATASOURCE_URL=jdbc:mysql://mysql-container:3306/jpa_db -e SPRING_DATASOURCE_USERNAME=root -e SPRING_DATASOURCE_PASSWORD=<REDACTED> --network jpa-network -d jpa-image
 eb052d2bf7af7a6e987759d2fa6b9a6783e05b436ece9f5477b2f6874aa43212
 hms@ubuntu:~/Desktop/2024-docker-repository/jpa_proj$ docker ps
 CONTAINER ID   IMAGE         COMMAND                  CREATED         STATUS         PORTS                                                  NAMES
@@ -374,10 +374,10 @@ services:
     image: mysql:latest
     container_name: mysql-container
     environment:
-      - MYSQL_ROOT_PASSWORD=1234
+      - MYSQL_ROOT_PASSWORD=<REDACTED>
       - MYSQL_DATABASE=jpa_db
       - MYSQL_USER=codesche
-      - MYSQL_PASSWORD=1234
+      - MYSQL_PASSWORD=<REDACTED>
       - TZ=Asia/Seoul
     ports:
       - "3306:3306"
@@ -393,7 +393,7 @@ services:
     environment:
       - SPRING_DATASOURCE_URL=jdbc:mysql://mysql-container:3306/jpa_db
       - SPRING_DATASOURCE_USERNAME=root
-      - SPRING_DATASOURCE_PASSWORD=1234
+      - SPRING_DATASOURCE_PASSWORD=<REDACTED>
     networks:
       - jpa-network
     restart: always
@@ -656,7 +656,7 @@ spring:
         driver-class-name: com.mysql.cj.jdbc.Driver
         url: jdbc:mysql://localhost:3306/rest_blog_db
         username: root
-        password: 1234
+        password: <REDACTED>
     jpa:
         generate-ddl: true
         show-sql: true
@@ -669,7 +669,7 @@ spring:
 
 jwt:
     issuer: kosta-hms
-    secret_key: mysecrethmsmysecrethmsmysecrethmsmysecrethmsmysecrethms
+    secret_key: <REDACTED>
     access_duration: 5000         # 1800000    # 30분 (30 * 60 * 1000)
     refresh_duration: 8640000     # 24시간 (24 * 60 * 60 * 1000)
 

@@ -186,7 +186,7 @@ services:
         db:
                 image: mysql:5.7
                 environment:
-                        MYSQL_ROOT_PASSWORD: 1234
+                        MYSQL_ROOT_PASSWORD: <REDACTED>
                         MYSQL_DATABASE: test_db
         wordpress:
                 image: wordpress:latest
@@ -195,7 +195,7 @@ services:
                 environment:
                         WORDPRESS_DB_HOST: db:3306
                         WORDPRESS_DB_USER: root
-                        WORDPRESS_DB_PASSWORD: 1234
+                        WORDPRESS_DB_PASSWORD: <REDACTED>
                         WORDPRESS_DB_NAME: test_db                                                
 ```
 

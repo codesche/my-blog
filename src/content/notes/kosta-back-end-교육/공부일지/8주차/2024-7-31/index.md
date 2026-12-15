@@ -23,7 +23,7 @@ JDBC 인터페이스를 구현한 것으로 DBMS마다 별도로 라이브러리
     ```java
     String url = "jdbc:mysql://localhost:3306/kostagram";
     String user = "root";
-    String password = "1234";
+    String password = "<REDACTED>";
     
     Connection conn = DriverManager.getConnection(url, user, password);
     ```
@@ -108,7 +108,7 @@ public class DBConnection {
     public static void main(String[] args) throws ClassNotFoundException {
         String server = "localhost"; // 서버 주소
         String user_name = "root"; //  접속자 id
-        String password = "Dmove1122!"; // 접속자 pw
+        String password = "<REDACTED>"; // 접속자 pw
 
         // JDBC 드라이버 로드
         try {
@@ -446,7 +446,7 @@ public class DBConnection2 {
         String user_name = "root";
 
         // 접속자 pw
-        String password = "Dmove1122!";
+        String password = "<REDACTED>";
 
         // url
         String url = "jdbc:mysql://localhost:3306/kostagram";

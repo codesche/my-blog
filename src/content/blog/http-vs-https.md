@@ -59,7 +59,7 @@ server:
   ssl:
     enabled: true
     key-store: classpath:keystore.p12
-    key-store-password: your-password
+    key-store-password: <REDACTED>
     key-store-type: PKCS12
     key-alias: your-alias
 ```

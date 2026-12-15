@@ -1180,7 +1180,7 @@ tags: []
         		HttpHeaders headers = new HttpHeaders();
                 headers.setContentType(MediaType.APPLICATION_FORM_URLENCODED);        
                 String clientId = "<GOOGLE_CLIENT_ID>";
-                String clientSecret = "<GOOGLE_CLIENT_SECRET>";
+                String clientSecret = "<REDACTED>";
                 headers.setBasicAuth(clientId, clientSecret);
                 
                 MultiValueMap<String, String> parameterMap = new LinkedMultiValueMap<>();

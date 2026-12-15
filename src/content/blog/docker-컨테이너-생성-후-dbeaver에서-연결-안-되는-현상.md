@@ -67,8 +67,8 @@ services:
     environment:
       - MYSQL_DATABASE=pass_local
       - MYSQL_USER=pass_local_user
-      - MYSQL_PASSWORD=passlocal123
-      - MYSQL_ROOT_PASSWORD=passlocal123
+      - MYSQL_PASSWORD=<REDACTED>
+      - MYSQL_ROOT_PASSWORD=<REDACTED>
       - TZ=Asia/Seoul
 ```
 

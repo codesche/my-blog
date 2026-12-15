@@ -268,7 +268,7 @@ public class WebSecurityConfig {
 
 {
     "email": "testshow@gmail.com",
-    "password": "minsung1234"
+    "password": "<REDACTED>"
 }
 
 === 결과 ===

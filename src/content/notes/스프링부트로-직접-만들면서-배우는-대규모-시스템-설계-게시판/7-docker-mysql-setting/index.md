@@ -37,7 +37,7 @@ mysql        latest    7ce93a845a8a   7 months ago    586MB
 mysql        8.0.38    eefa4e35197d   7 months ago    590MB
 mysql        8.2.0     a76e521c0292   14 months ago   639MB
 mysql        8.0.30    1699df6c42a3   2 years ago     494MB
-➜  kuke-board git:(main) ✗ docker run --name kuke-board-mysql -e MYSQL_ROOT_PASSWORD=root -d -p 3308:3306 mysql:8.0.38
+➜  kuke-board git:(main) ✗ docker run --name kuke-board-mysql -e MYSQL_ROOT_PASSWORD=<REDACTED> -d -p 3308:3306 mysql:8.0.38
 9ca8eee6876cd009c7f077abc0a9e8d9376e0a539911cc71a4e21b048e6cb8a9
 ➜  kuke-board git:(main) ✗ docker ps
 CONTAINER ID   IMAGE          COMMAND                   CREATED         STATUS         PORTS                               NAMES

@@ -55,7 +55,7 @@ spring:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://localhost/dodream
     username: root
-    password: Minsung1234
+    password: <REDACTED>
   jpa:
     generate-ddl: true
     show-sql: true
@@ -73,7 +73,7 @@ spring:
     driver-class-name: com.mysql.cj.jdbc.Driver
     url: jdbc:mysql://localhost:3306/testdb
     username: root
-    password: Minsung1234
+    password: <REDACTED>
   jpa:
     open-in-view: true
     hibernate:

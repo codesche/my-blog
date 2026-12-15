@@ -86,7 +86,7 @@ public class ConnectionPool {
         private static final String JDBC_DRIVER = "com.mysql.cj.jdbc.Driver";
         private static final String DB_URL = "jdbc:mysql://localhost:3306/news_db";
         private static final String DB_USER = "root";
-        private static final String DB_PASSWORD = "Dmove1122!";
+        private static final String DB_PASSWORD = "<REDACTED>";
 
         // 아파치에 DBCP (DataBase Connection Pooling) 라이브러리에서 제공하는 클래스를 사용
         static final BasicDataSource dbcp = new BasicDataSource();

@@ -156,7 +156,7 @@ echo "likelion" > index.html
 - container 설치
 
 ```bash
-docker run --name database -d -p 3307:3306 -e MYSQL_ROOT_PASSWORD=1234 -e MYSQL_DATABASE=backend mysql:8.0
+docker run --name database -d -p 3307:3306 -e MYSQL_ROOT_PASSWORD=<REDACTED> -e MYSQL_DATABASE=backend mysql:8.0
 ```
 
 - 강제 삭제
@@ -170,7 +170,7 @@ docker rm -f database
     - 위의 “강제 삭제” 명령어 실행 후 다시 아래의 명령어를 실행하게 되면 데이터가 다시 살아있음을 확인할 수 있다.
 
 ```bash
-docker run --name database -d -p 3307:3306 -e MYSQL_ROOT_PASSWORD=1234 -e MYSQL_DATABASE=backend -v ./volumes/mysql-data:/var/lib/mysql mysql:8.0
+docker run --name database -d -p 3307:3306 -e MYSQL_ROOT_PASSWORD=<REDACTED> -e MYSQL_DATABASE=backend -v ./volumes/mysql-data:/var/lib/mysql mysql:8.0
 ```
 
 ```sql

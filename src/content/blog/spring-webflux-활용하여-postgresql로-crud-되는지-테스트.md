@@ -18,7 +18,7 @@ docker --version
 ```bash
 docker run --name postgres17 \
   -e POSTGRES_USER=admin \
-  -e POSTGRES_PASSWORD=admin1234 \
+  -e POSTGRES_PASSWORD=<REDACTED> \
   -e POSTGRES_DB=testdb \
   -p 5432:5432 \
   -d postgres:17
@@ -26,7 +26,7 @@ docker run --name postgres17 \
 
 - `-name postgres17`: 컨테이너 이름
 - `e POSTGRES_USER=admin`: 사용자 이름
-- `e POSTGRES_PASSWORD=admin1234`: 비밀번호
+- `e POSTGRES_PASSWORD=<REDACTED> 비밀번호
 - `e POSTGRES_DB=testdb`: 초기 생성할 DB
 - `p 5432:5432`: 포트 매핑
 - `d postgres:17`: PostgreSQL 17 버전 이미지
@@ -110,7 +110,7 @@ dependencies {
 ```bash
 spring.r2dbc.url=r2dbc:postgresql://localhost:5432/testdb
 spring.r2dbc.username=사용자이름
-spring.r2dbc.password=비밀번호입력
+spring.r2dbc.password=<REDACTED>
 
 spring.sql.init.mode=never
 spring.sql.init.platform=postgres

@@ -12,5 +12,5 @@ spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
 spring.datasource.url=jdbc:mysql://localhost:3306/apidb?useSSL=false&characterEncoding=UTF-8&serverTimezone=UTC
 
 spring.datasource.username=apidbuser
-spring.datasource.password=Apidbuser1234!
+spring.datasource.password=<REDACTED>
 ```

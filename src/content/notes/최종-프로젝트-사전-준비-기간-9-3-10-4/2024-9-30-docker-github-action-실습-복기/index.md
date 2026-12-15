@@ -242,7 +242,7 @@ jobs:
 docker 주소:
 https://docs.docker.com/engine/install/ubuntu/
 
-HOST=13.209.80.181
+HOST=<EC2_PUBLIC_IP>
 USERNAME=ubuntu
 KEY=my-blog
 JWT_KEY=mysecrethmsmysecrethmsmysecrethmsmysecret
@@ -255,7 +255,7 @@ KAKAO_KEY=KAKAO_KEY 입력
 KAKAO_REDIRECT_URI=https://dodream.store/oauth/kakao
 
 MYSQL_USER=dodream
-MYSQL_PASSWORD=1234
+MYSQL_PASSWORD=<REDACTED>
 MYSQL_DATABASE=rest_blog-db
 TZ=Asia/Seoul
 SPRING_DATASOURCE_URL=jdbc:mysql://mysql-container:3306/rest_blog-db
@@ -535,7 +535,7 @@ jobs:
 docker 주소:
 https://docs.docker.com/engine/install/ubuntu/
 
-HOST=13.209.80.181
+HOST=<EC2_PUBLIC_IP>
 USERNAME=ubuntu
 KEY=my-blog
 JWT_KEY=mysecrethmsmysecrethmsmysecrethmsmysecret
@@ -548,7 +548,7 @@ KAKAO_KEY=SJNpFkzY7dXn7v7D6MrrMmXytWZUPpjn  // 보안 메뉴
 KAKAO_REDIRECT_URI=https://dodream.store/oauth/kakao
 
 MYSQL_USER=dodream
-MYSQL_PASSWORD=1234
+MYSQL_PASSWORD=<REDACTED>
 MYSQL_DATABASE=rest_blog-db
 TZ=Asia/Seoul
 SPRING_DATASOURCE_URL=jdbc:mysql://mysql-container:3306/rest_blog-db

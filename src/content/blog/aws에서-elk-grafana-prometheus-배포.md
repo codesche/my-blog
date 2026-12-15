@@ -389,7 +389,7 @@ spring:
     host: smtp.gmail.com
     port: 587
     username: test@gmail.com
-    password: 1234
+    password: <REDACTED>
     properties:
       mail:
         smtp:

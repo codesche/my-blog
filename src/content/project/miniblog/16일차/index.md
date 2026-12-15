@@ -77,12 +77,12 @@ spring:
         registration:
           google:
             client-id: xxxxxxxxxx
-            client-secret: xxxxxxxxxxx
+            client-secret: <REDACTED>
             scope:
               - email
               - profile
 jwt:
-  issuer: codesche@gmail.com
-  secret_key: study-springboot
+  issuer: user@example.com
+  secret_key: <REDACTED>
 
 ```

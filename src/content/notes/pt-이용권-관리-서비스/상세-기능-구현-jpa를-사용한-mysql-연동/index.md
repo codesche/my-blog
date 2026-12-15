@@ -216,7 +216,7 @@ spring:
   datasource:
     url: jdbc:mysql://127.0.0.1:3307/pass_local?zeroDateTimeBehavior=convertToNull&characterEncoding=UTF-8&serverTimezone=Asia/Seoul
     username: pass_local_user
-    password: passlocal123
+    password: <REDACTED>
     driver-class-name: com.mysql.cj.jdbc.Driver
     hikari:
       maximum-pool-size: 20     # pool에 보관 가능한 최대 connection 수
