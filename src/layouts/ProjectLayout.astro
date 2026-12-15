@@ -42,17 +42,11 @@ const { title, description, crumbs = [] } = Astro.props;
 				text-decoration: none;
 			}
 			.crumbs a:hover {
-				color: var(--accent);
+				color: rgb(var(--ink));
 			}
 			.project h1 {
 				margin: 0 0 0.8em;
 				color: rgb(var(--black));
-			}
-			.project :global(p) {
-				margin: 0 0 0.75em;
-			}
-			.project :global(li > p) {
-				margin: 0.2em 0;
 			}
 			.project :global(img) {
 				display: block;
@@ -60,17 +54,13 @@ const { title, description, crumbs = [] } = Astro.props;
 				height: auto;
 				margin: 1.5em auto;
 				border: 1px solid rgb(var(--gray-light));
-				border-radius: 12px;
-			}
-			.project :global(table) {
-				display: block;
-				overflow-x: auto;
+				border-radius: var(--radius);
 			}
 		</style>
 	</head>
 	<body>
 		<Header />
-		<main class="project">
+		<main class="project prose">
 			{
 				crumbs.length > 0 && (
 					<nav class="crumbs" aria-label="경로">

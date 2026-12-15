@@ -12,6 +12,7 @@ const posts = await getCollection('blog');
 const tagCounts = getTagCounts(posts);
 ---
 
+<span class="eyebrow side-label">Category</span>
 <nav class="category-nav" aria-label="카테고리">
 	<a href="/writing" class:list={['category-link', { active: showActive && !activeTag }]}>
 		<span>전체</span>
@@ -31,78 +32,69 @@ const tagCounts = getTagCounts(posts);
 </nav>
 
 <style>
+	.side-label {
+		padding-left: 0.75em;
+	}
 	.category-nav {
 		display: flex;
 		flex-direction: column;
-		gap: 0.2em;
+		gap: 1px;
 	}
 	.category-link {
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
 		gap: 0.5em;
-		padding: 0.5em 0.75em;
-		border-radius: 6px;
+		padding: 0.42em 0.75em;
+		border-left: 2px solid transparent;
 		color: rgb(var(--gray-dark));
 		text-decoration: none;
 		font-size: 0.9em;
+		line-height: 1.5;
 		transition:
-			background-color 0.15s ease,
-			color 0.15s ease,
-			box-shadow 0.15s ease,
-			transform 0.15s ease;
+			background-color 0.12s ease,
+			border-color 0.12s ease;
 	}
 	.category-link:hover,
 	.category-link:focus-visible {
-		background: rgb(var(--gray-light) / 0.5);
-		color: var(--accent);
-		transform: translateX(4px);
+		background: rgb(var(--soft));
+		color: rgb(var(--ink));
 	}
 	.category-link.active {
-		background: rgb(var(--gray-light));
-		color: rgb(var(--black));
+		border-left-color: rgb(var(--ink));
+		background: rgb(var(--soft));
+		color: rgb(var(--ink));
 		font-weight: 700;
-		box-shadow: inset 3px 0 0 var(--accent);
-	}
-	.category-link.active:hover {
-		color: var(--accent);
 	}
 	.count {
 		color: rgb(var(--gray));
-		font-size: 0.85em;
-		transition: color 0.15s ease;
+		font-family: var(--font-mono);
+		font-size: 0.8em;
 	}
-	.category-link:hover .count,
 	.category-link.active .count {
-		color: var(--accent);
+		color: rgb(var(--ink));
 	}
 	@media (max-width: 800px) {
+		.side-label {
+			padding-left: 0;
+		}
 		.category-nav {
 			flex-direction: row;
 			flex-wrap: wrap;
-			gap: 0.5em;
+			gap: 0.4em;
 		}
 		.category-link {
-			padding: 0.35em 0.8em;
+			padding: 0.3em 0.75em;
 			border: 1px solid rgb(var(--gray-light));
-		}
-		.category-link:hover,
-		.category-link:focus-visible {
-			border-color: var(--accent);
-			transform: none;
+			border-radius: 999px;
 		}
 		.category-link.active {
-			border-color: var(--accent);
-			box-shadow: none;
+			border-color: rgb(var(--ink));
+			background: rgb(var(--ink));
+			color: rgb(var(--paper));
 		}
-	}
-	@media (prefers-reduced-motion: reduce) {
-		.category-link {
-			transition: none;
-		}
-		.category-link:hover,
-		.category-link:focus-visible {
-			transform: none;
+		.category-link.active .count {
+			color: rgba(var(--paper), 0.7);
 		}
 	}
 </style>

@@ -3,7 +3,11 @@ const today = new Date();
 ---
 
 <footer>
-	&copy; {today.getFullYear()} codesche. All rights reserved.
+	<div class="inner">
+		<div class="sign">
+			<span class="wordmark">CODESCHE</span>
+			<span class="copy">&copy; {today.getFullYear()} codesche. All rights reserved.</span>
+		</div>
 	<div class="social-links">
 		<a href="https://github.com/codesche" target="_blank" rel="noopener">
 			<span class="sr-only">GitHub</span>
@@ -42,26 +46,53 @@ const today = new Date();
 			>
 		</a>
 	</div>
+	</div>
 </footer>
 <style>
 	footer {
-		padding: 2em 1em 6em 1em;
-		background: linear-gradient(var(--gray-gradient)) no-repeat;
-		color: rgb(var(--gray));
-		text-align: center;
+		margin-top: 4em;
+		padding: 3em 1.75em;
+		background: rgb(var(--ink));
+		color: rgba(var(--paper), 0.6);
+	}
+	.inner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5em;
+		max-width: 1400px;
+		margin: 0 auto;
+	}
+	.sign {
+		display: flex;
+		flex-direction: column;
+		gap: 0.4em;
+	}
+	.wordmark {
+		color: rgb(var(--paper));
+		font-family: var(--font-serif);
+		font-size: 1.1em;
+		letter-spacing: 0.2em;
+	}
+	.copy {
+		font-size: 0.85em;
 	}
 	.social-links {
 		display: flex;
-		justify-content: center;
-		gap: 1em;
-		margin-top: 1em;
+		gap: 1.1em;
 	}
 	.social-links a {
 		display: flex;
+		color: rgba(var(--paper), 0.6);
 		text-decoration: none;
-		color: rgb(var(--gray));
+		transition: color 0.15s ease;
 	}
 	.social-links a:hover {
-		color: rgb(var(--gray-dark));
+		color: rgb(var(--paper));
+	}
+	.social-links svg {
+		width: 22px;
+		height: 22px;
 	}
 </style>

@@ -1,95 +1,140 @@
 ---
 import HeaderLink from './HeaderLink.astro';
-import ThemeToggle from './ThemeToggle.astro';
 ---
 
-<header>
-	<nav>
-		<h2>
-			<a href="/" class="brand">
-				<span class="mark">&lt;/&gt;</span>
-				<span class="brand-text">codesche</span>
-			</a>
-		</h2>
+<header class="site-header">
+	<nav class="bar">
+		<a href="/" class="brand" aria-label="codesche 홈">
+			<span class="wordmark">CODESCHE</span>
+			<span class="byline">backend · appsec log</span>
+		</a>
+		<span class="divider" aria-hidden="true"></span>
+		<span class="tagline">백엔드 개발 기록</span>
 		<div class="internal-links">
 			<HeaderLink href="/">Home</HeaderLink>
 			<HeaderLink href="/writing">Writing</HeaderLink>
 			<HeaderLink href="/project">Project</HeaderLink>
 		</div>
-		<ThemeToggle />
+		<div class="actions">
+			<a class="btn btn-line" href="https://github.com/codesche" target="_blank" rel="noopener">GitHub</a>
+			<a class="btn btn-solid" href="/about">About me</a>
+		</div>
 	</nav>
 </header>
 <style>
-	header {
-		margin: 0;
-		padding: 0 1em;
-		background: rgb(var(--bg));
-		box-shadow: 0 2px 8px rgba(var(--black), 5%);
+	.site-header {
+		position: sticky;
+		top: 0;
+		z-index: 20;
+		background: rgba(var(--paper), 0.96);
+		border-bottom: 1px solid rgb(var(--gray-light));
+		backdrop-filter: saturate(1.2) blur(6px);
 	}
-	h2 {
-		margin: 0;
-		font-size: 1.1em;
-		flex-shrink: 0;
+	.bar {
+		display: flex;
+		align-items: center;
+		gap: 1.6em;
+		max-width: 1400px;
+		margin: 0 auto;
+		padding: 0.85em 1.75em;
 	}
 	.brand {
 		display: inline-flex;
-		align-items: center;
-		gap: 0.5em;
-		color: rgb(var(--black));
+		flex-direction: column;
+		gap: 0.15em;
+		color: rgb(var(--ink));
 		text-decoration: none;
+		line-height: 1;
+		flex-shrink: 0;
 	}
-	.mark {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		width: 1.8em;
-		height: 1.8em;
-		border-radius: 6px;
-		background: var(--accent);
-		color: #fff;
-		font-family: var(--font-d2coding), monospace;
-		font-size: 0.75em;
-		font-weight: 700;
+	.wordmark {
+		font-family: var(--font-serif);
+		font-size: 1.32em;
+		letter-spacing: 0.2em;
+		font-weight: 500;
 	}
-	.brand-text {
-		font-weight: 700;
+	.byline {
+		color: rgb(var(--gray));
+		font-family: var(--font-mono);
+		font-size: 0.62em;
+		letter-spacing: 0.24em;
+		text-transform: uppercase;
 	}
-	nav {
-		display: flex;
-		flex-wrap: wrap;
-		row-gap: 0.5em;
-		align-items: center;
-		justify-content: space-between;
+	.divider {
+		width: 1px;
+		height: 1.6em;
+		background: rgb(var(--gray-light));
+	}
+	.tagline {
+		color: rgb(var(--gray));
+		font-size: 0.92em;
+		white-space: nowrap;
 	}
 	.internal-links {
 		display: flex;
-		flex-wrap: wrap;
+		gap: 0.25em;
+		margin-left: 1em;
 	}
-	nav a {
-		padding: 1em 0.5em;
-		color: var(--black);
-		border-bottom: 4px solid transparent;
+	.internal-links :global(a) {
+		padding: 0.35em 0.8em;
+		color: rgb(var(--gray-dark));
+		font-size: 0.97em;
+	}
+	.internal-links :global(a:hover) {
+		color: rgb(var(--ink));
+	}
+	.actions {
+		display: flex;
+		gap: 0.5em;
+		margin-left: auto;
+	}
+	.btn {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.55em 1.1em;
+		border: 1px solid rgb(var(--ink));
+		border-radius: 3px;
+		font-size: 0.9em;
+		line-height: 1.2;
 		text-decoration: none;
+		transition:
+			background-color 0.15s ease,
+			color 0.15s ease;
 	}
-	nav a.active {
-		text-decoration: none;
-		border-bottom-color: var(--accent);
+	.btn-line {
+		color: rgb(var(--ink));
+		background: transparent;
 	}
-	@media (max-width: 600px) {
-		header {
-			padding: 0.5em 1em;
+	.btn-line:hover {
+		background: rgb(var(--soft));
+	}
+	.btn-solid {
+		color: rgb(var(--paper));
+		background: rgb(var(--ink));
+	}
+	.btn-solid:hover {
+		background: #333;
+	}
+	@media (max-width: 1000px) {
+		.divider,
+		.tagline {
+			display: none;
 		}
-		nav {
-			padding: 0.25em 0;
+	}
+	@media (max-width: 720px) {
+		.bar {
+			flex-wrap: wrap;
+			gap: 0.6em 1em;
+			padding: 0.75em 1em;
 		}
 		.internal-links {
 			order: 3;
 			width: 100%;
-			justify-content: center;
-			gap: 0.5em;
+			margin-left: -0.8em;
 		}
-		nav a {
-			padding: 0.5em;
+		.btn {
+			padding: 0.45em 0.8em;
+			font-size: 0.82em;
 		}
 	}
 </style>
