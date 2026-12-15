@@ -6,7 +6,7 @@ import HeaderLink from './HeaderLink.astro';
 	<nav class="bar">
 		<a href="/" class="brand" aria-label="codesche 홈">
 			<span class="wordmark">CODESCHE</span>
-			<span class="byline">backend · appsec log</span>
+			<span class="byline">AI Builder</span>
 		</a>
 		<span class="divider" aria-hidden="true"></span>
 		<span class="tagline">백엔드 개발 기록</span>
@@ -26,7 +26,7 @@ import HeaderLink from './HeaderLink.astro';
 		position: sticky;
 		top: 0;
 		z-index: 20;
-		background: rgba(var(--paper), 0.96);
+		background: rgba(var(--paper), 0.92);
 		border-bottom: 1px solid rgb(var(--gray-light));
 		backdrop-filter: saturate(1.2) blur(6px);
 	}
@@ -48,13 +48,13 @@ import HeaderLink from './HeaderLink.astro';
 		flex-shrink: 0;
 	}
 	.wordmark {
-		font-family: var(--font-serif);
+		font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
 		font-size: 1.32em;
 		letter-spacing: 0.2em;
 		font-weight: 500;
 	}
 	.byline {
-		color: rgb(var(--gray));
+		color: rgb(var(--gold));
 		font-family: var(--font-mono);
 		font-size: 0.62em;
 		letter-spacing: 0.24em;
@@ -91,9 +91,8 @@ import HeaderLink from './HeaderLink.astro';
 	.btn {
 		display: inline-flex;
 		align-items: center;
-		padding: 0.55em 1.1em;
-		border: 1px solid rgb(var(--ink));
-		border-radius: 3px;
+		padding: 0.55em 0.9em;
+		border: none;
 		font-size: 0.9em;
 		line-height: 1.2;
 		text-decoration: none;
@@ -102,18 +101,14 @@ import HeaderLink from './HeaderLink.astro';
 			color 0.15s ease;
 	}
 	.btn-line {
-		color: rgb(var(--ink));
-		background: transparent;
-	}
-	.btn-line:hover {
-		background: rgb(var(--soft));
+		color: rgb(var(--gray));
 	}
 	.btn-solid {
-		color: rgb(var(--paper));
-		background: rgb(var(--ink));
+		color: rgb(var(--ink));
+		font-weight: 700;
 	}
-	.btn-solid:hover {
-		background: #333;
+	.btn:hover {
+		color: rgb(var(--gold));
 	}
 	@media (max-width: 1000px) {
 		.divider,

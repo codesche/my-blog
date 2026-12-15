@@ -1,6 +1,8 @@
 ---
 // Import the global.css file here so that it is included on
 // all pages through the use of the <BaseHead /> component.
+import '@fontsource/noto-serif-kr/500.css';
+import '@fontsource/noto-serif-kr/600.css';
 import '../styles/global.css';
 import type { ImageMetadata } from 'astro';
 import FallbackImage from '../assets/blog-placeholder-1.jpg';
@@ -35,7 +37,8 @@ const { title, description, image = FallbackImage } = Astro.props;
 <Font cssVariable="--font-d2coding" />
 <!-- Pretendard (self-hosted, unicode-range subsets: 필요한 글자 파일만 내려받음) -->
 <link rel="stylesheet" href="/fonts/pretendard/pretendard.css" />
-<meta name="theme-color" content="#0c0c0c" />
+<meta name="theme-color" content="#0c0b0a" />
+<meta name="color-scheme" content="dark" />
 
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />

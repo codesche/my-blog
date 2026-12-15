@@ -61,7 +61,7 @@ const tagCounts = getTagCounts(posts);
 		color: rgb(var(--ink));
 	}
 	.category-link.active {
-		border-left-color: rgb(var(--ink));
+		border-left-color: rgb(var(--gold));
 		background: rgb(var(--soft));
 		color: rgb(var(--ink));
 		font-weight: 700;
@@ -72,7 +72,7 @@ const tagCounts = getTagCounts(posts);
 		font-size: 0.8em;
 	}
 	.category-link.active .count {
-		color: rgb(var(--ink));
+		color: rgb(var(--gold));
 	}
 	@media (max-width: 800px) {
 		.side-label {
@@ -89,12 +89,12 @@ const tagCounts = getTagCounts(posts);
 			border-radius: 999px;
 		}
 		.category-link.active {
-			border-color: rgb(var(--ink));
-			background: rgb(var(--ink));
-			color: rgb(var(--paper));
+			border-color: rgb(var(--gold));
+			background: transparent;
+			color: rgb(var(--gold));
 		}
 		.category-link.active .count {
-			color: rgba(var(--paper), 0.7);
+			color: rgb(var(--gold));
 		}
 	}
 </style>

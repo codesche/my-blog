@@ -150,11 +150,9 @@ END procedure_name;
 ```
 
 > **IN / OUT / IN OUT 파라미터**
-
+>
 > - `IN`: 읽기 전용 입력값
-
 > - `OUT`: 호출자에게 값 반환
-
 > - `IN OUT`: 입력받아 수정 후 반환
 
 ### 2-2. 커서(Cursor) 활용
@@ -316,17 +314,12 @@ SELECT * FROM TABLE(DBMS_XPLAN.DISPLAY);
 ```
 
 > **핵심 오퍼레이션 해석**
-
+>
 > - `FULL TABLE SCAN`: 인덱스 미사용, 전체 테이블 스캔 -> 대용량 테이블에서 성능 저하
-
 > - `INDEX RANGE SCAN`: 범위 조건으로 인덱스 스캔 -> 일반적으로 효율적
-
 > - `INDEX UNIQUE SCAN`: PK/유니크 인덱스 스캔 -> 가장 효율적
-
 > - `NESTED LOOPS`: 소용량 조인에 유리
-
 > - `HASH JOIN`: 대용량 조인에 유리
-
 > - `MERGE JOIN`: 정렬된 데이터 조인에 유리
 
 ### 3-2. 인덱스 튜닝

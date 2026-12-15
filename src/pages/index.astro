@@ -18,28 +18,32 @@ const sections = [
 	{
 		no: '01',
 		href: '/writing',
-		title: 'Writing',
+		label: 'Writing',
+		title: '개발 기록',
 		body: '공부하며 정리한 개발 글과 강의 노트를 카테고리별로 모았습니다.',
 		meta: `${all.length}편 · 하위 노트 ${notes.length}개`,
 	},
 	{
 		no: '02',
 		href: '/project',
-		title: 'Project',
+		label: 'Project',
+		title: '프로젝트',
 		body: '협업·개인 프로젝트에서 무엇을 만들고 어떤 문제를 풀었는지 기록합니다.',
 		meta: `${projects.length}개 프로젝트`,
 	},
 	{
 		no: '03',
 		href: `/writing/tags/${slugifyTag('Essay')}`,
-		title: 'Essay',
+		label: 'Essay',
+		title: '에세이',
 		body: '개발을 시작하고 일하면서 겪은 일들을 글로 남겼습니다.',
 		meta: `${essays.length}편`,
 	},
 	{
 		no: '04',
 		href: '/about',
-		title: 'About me',
+		label: 'About me',
+		title: '소개',
 		body: '경력, 프로젝트, 기술 스택, 교육과 수상 이력을 한 페이지에 정리했습니다.',
 		meta: '이력 요약',
 	},
@@ -52,95 +56,156 @@ const sections = [
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
 		<style>
 			.hero {
-				background: rgb(var(--ink));
-				color: rgba(var(--paper), 0.72);
+				position: relative;
+				border-bottom: 1px solid rgb(var(--gray-light));
+				background-image:
+					radial-gradient(ellipse at 85% 0%, rgba(var(--gold), 0.1), transparent 55%),
+					linear-gradient(rgba(var(--ink), 0.035) 1px, transparent 1px),
+					linear-gradient(90deg, rgba(var(--ink), 0.035) 1px, transparent 1px);
+				background-size:
+					100% 100%,
+					56px 56px,
+					56px 56px;
 			}
 			.hero-inner {
-				max-width: 1180px;
+				max-width: 1240px;
 				margin: 0 auto;
-				padding: 6.5em 1.75em 6em;
-				text-align: center;
+				padding: 6em 1.75em 5.5em;
 			}
 			.hero .eyebrow {
-				color: rgba(var(--paper), 0.55);
-				margin-bottom: 1.6em;
+				margin-bottom: 2em;
 			}
 			.hero h1 {
-				margin: 0 0 0.7em;
-				color: rgb(var(--paper));
-				font-size: clamp(2em, 4.4vw, 3.1em);
-				letter-spacing: -0.035em;
+				margin: 0 0 0.6em;
+				color: rgb(var(--ink));
+				font-size: clamp(2.3em, 5.2vw, 4em);
+				font-weight: 500;
 				line-height: 1.25;
+				letter-spacing: -0.03em;
 			}
 			.hero .sub {
-				max-width: 36em;
-				margin: 0 auto;
+				max-width: 34em;
+				margin: 0;
+				color: rgb(var(--gray));
 				font-size: 1.05em;
 				line-height: 1.85;
 			}
 			.cards {
 				display: grid;
 				grid-template-columns: repeat(4, minmax(0, 1fr));
-				gap: 1em;
-				margin: 4em 0 0;
+				gap: 1.1em;
+				margin: 4.5em 0 0;
 				padding: 0;
 				list-style: none;
-				text-align: left;
 			}
 			.card {
 				display: flex;
 				flex-direction: column;
 				height: 100%;
-				padding: 1.9em 1.7em 1.7em;
-				border: 1px solid rgba(var(--paper), 0.14);
-				border-radius: 14px;
-				background: #161616;
-				color: rgba(var(--paper), 0.68);
+				border: 1px solid rgb(var(--gray-light));
+				background: rgb(var(--soft));
+				color: rgb(var(--gray-dark));
 				text-decoration: none;
-				transition:
-					border-color 0.2s ease,
-					background-color 0.2s ease;
+				transition: border-color 0.2s ease;
 			}
 			.card:hover {
-				border-color: rgba(var(--paper), 0.5);
-				background: #1c1c1c;
+				border-color: rgba(var(--gold), 0.6);
 			}
-			.card .no {
-				color: rgba(var(--paper), 0.4);
+			.art {
+				position: relative;
+				height: 150px;
+				overflow: hidden;
+				border-bottom: 1px solid rgb(var(--gray-light));
+				background-image:
+					radial-gradient(ellipse at 100% 0%, rgba(var(--gold), 0.12), transparent 60%),
+					linear-gradient(rgba(var(--ink), 0.05) 1px, transparent 1px),
+					linear-gradient(90deg, rgba(var(--ink), 0.05) 1px, transparent 1px);
+				background-size:
+					100% 100%,
+					28px 28px,
+					28px 28px;
+				background-color: #0e0d0b;
+			}
+			.art .big {
+				position: absolute;
+				left: 0.35em;
+				bottom: -0.18em;
+				color: transparent;
+				-webkit-text-stroke: 1.5px rgba(var(--gold), 0.75);
 				font-family: var(--font-mono);
-				font-size: 0.78em;
-				letter-spacing: 0.15em;
+				font-size: 7.5em;
+				font-weight: 700;
+				line-height: 1;
+				transition: -webkit-text-stroke-color 0.2s ease;
+			}
+			.card:hover .art .big {
+				-webkit-text-stroke-color: rgb(var(--gold));
+			}
+			.card-body {
+				display: flex;
+				flex: 1;
+				flex-direction: column;
+				padding: 1.5em 1.5em 1.4em;
+			}
+			.label {
+				color: rgb(var(--gold));
+				font-family: var(--font-mono);
+				font-size: 0.72em;
+				font-weight: 700;
+				letter-spacing: 0.22em;
+				text-transform: uppercase;
+			}
+			.label .n {
+				margin-right: 0.9em;
+				color: rgb(var(--gray));
 			}
 			.card h2 {
-				margin: 1.4em 0 0.6em;
-				color: rgb(var(--paper));
-				font-size: 1.3em;
+				position: relative;
+				margin: 0.7em 0 0.7em;
+				padding-bottom: 0.6em;
+				color: rgb(var(--ink));
+				font-size: 1.55em;
+				font-weight: 500;
+			}
+			.card h2::after {
+				content: '';
+				position: absolute;
+				left: 0;
+				bottom: 0;
+				width: 2.2em;
+				height: 1px;
+				background: rgb(var(--gold));
 			}
 			.card p {
 				flex: 1;
 				margin: 0 0 1.4em;
-				font-size: 0.95em;
+				color: rgb(var(--gray));
+				font-size: 0.94em;
 				line-height: 1.8;
 			}
 			.card .meta {
 				display: flex;
 				justify-content: space-between;
-				padding-top: 1em;
-				border-top: 1px solid rgba(var(--paper), 0.12);
-				color: rgba(var(--paper), 0.5);
-				font-family: var(--font-mono);
-				font-size: 0.75em;
-				letter-spacing: 0.04em;
+				padding-top: 0.9em;
+				border-top: 1px solid rgb(var(--gray-light));
+				color: rgb(var(--gray-dark));
+				font-size: 0.85em;
+				font-weight: 600;
+			}
+			.card .arrow {
+				color: rgb(var(--gold));
+				transition: transform 0.2s ease;
 			}
 			.card:hover .arrow {
-				color: rgb(var(--paper));
+				transform: translateX(3px);
 			}
 			.intro {
 				margin-bottom: 3.5em;
 			}
 			.intro h2 {
 				margin: 0 0 0.9em;
-				font-size: 1.6em;
+				font-size: 1.8em;
+				font-weight: 500;
 			}
 			.lede {
 				max-width: 640px;
@@ -160,7 +225,8 @@ const sections = [
 			}
 			.section-head h2 {
 				margin: 0;
-				font-size: 1.6em;
+				font-size: 1.8em;
+				font-weight: 500;
 			}
 			.all-posts {
 				flex-shrink: 0;
@@ -186,24 +252,32 @@ const sections = [
 		<Header />
 		<section class="hero">
 			<div class="hero-inner">
-				<span class="eyebrow">codesche · dev log</span>
-				<h1>배운 것을 정리하고,<br />정리한 것을 공유합니다</h1>
+				<span class="eyebrow lined">codesche · dev log</span>
+				<h1>배운 것을 정리하고,<br />정리한 것을 공유합니다.</h1>
 				<p class="sub">
-					개발과 엔지니어링을 모두 잘하고 싶은 백엔드 개발자의 기록입니다. 공부한 내용, 프로젝트,
-					일하며 겪은 일을 이곳에 남깁니다.
+					개발과 엔지니어링을 모두 잘하고 싶은 개발자의 기록입니다. 공부한 내용, 프로젝트, 일하며
+					겪은 일을 이곳에 남깁니다.
 				</p>
 				<ul class="cards">
 					{
 						sections.map((s) => (
 							<li>
 								<a class="card" href={s.href}>
-									<span class="no">{s.no}</span>
-									<h2>{s.title}</h2>
-									<p>{s.body}</p>
-									<span class="meta">
-										<span>{s.meta}</span>
-										<span class="arrow" aria-hidden="true">
-											→
+									<span class="art" aria-hidden="true">
+										<span class="big">{s.no}</span>
+									</span>
+									<span class="card-body">
+										<span class="label">
+											<span class="n">{s.no}</span>
+											{s.label}
+										</span>
+										<h2>{s.title}</h2>
+										<p>{s.body}</p>
+										<span class="meta">
+											<span>{s.meta}</span>
+											<span class="arrow" aria-hidden="true">
+												→
+											</span>
 										</span>
 									</span>
 								</a>
@@ -216,7 +290,7 @@ const sections = [
 
 		<SidebarShell showActive={false}>
 			<section class="intro">
-				<span class="eyebrow">Hello</span>
+				<span class="eyebrow lined">Hello</span>
 				<h2>안녕하세요, codesche입니다.</h2>
 				<p class="lede">
 					입출력의 결과가 확실하게 나타나는 개발에 매력을 느껴 개발의 길을 걷고 있습니다. 언제나
@@ -230,7 +304,7 @@ const sections = [
 			</section>
 
 			<section>
-				<span class="eyebrow">Latest</span>
+				<span class="eyebrow lined">Latest</span>
 				<div class="section-head">
 					<h2>최근 글</h2>
 					<a class="all-posts" href="/writing">전체 글 보기 →</a>
