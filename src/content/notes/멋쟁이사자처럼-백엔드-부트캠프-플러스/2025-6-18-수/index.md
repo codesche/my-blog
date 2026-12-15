@@ -65,7 +65,7 @@ Github 링크: https://github.com/codesche/2025-likelion-exercise
 
 ### 순수 WebSocket 채팅 서버 실습
 
-- ChatWebSocketHandler ****생성
+- ChatWebSocketHandler 생성
 
 ```java
 package org.example.backendproject.purewebsocket.handler;

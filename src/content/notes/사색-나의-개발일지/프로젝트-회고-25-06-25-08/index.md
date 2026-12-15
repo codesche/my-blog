@@ -607,7 +607,7 @@ jwt:
 
 ### 규칙 42 - Request/Response DTO 코딩 스타일 일관 유지
 
-**설명:** DTO 변환 메서드명을 `fromEntity`, `toEntity` ****처럼 통일하고, 요청/응답 DTO는 명확히 구분한다. ****
+**설명:** DTO 변환 메서드명을 `fromEntity`, `toEntity` 처럼 통일하고, 요청/응답 DTO는 명확히 구분한다.
 
 ```java
 @Getter

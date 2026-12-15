@@ -144,7 +144,7 @@ Spring은 지속적으로 혁신하고 진화하고 있다.
 
 > Maintain strong backward compatibility. Spring’s evolution has been carefully managed to force few breaking changes between versions. Spring supports a carefully chosen range of JDK versions and third-party libraries to facilitate maintenance of applications and libraries that depend on Spring.
 
-**강력한 하위 호환성을 유지한다.** Spring은 버전이 진화하는 과정에서도 호환성을 깨뜨리는 ****변경 사항(breaking changes)이 거의 발생하지 않도록 매우 신중하게 관리되어 왔다. 또한 Spring은 **선별된 JDK 버전과 주요 서드파티 라이브러리들을 지원**함으로써, Spring에 의존하는 애플리케이션이나 외부 라이브러리가 **오랜 기간 안정적으로 유지, 관리될 수 있도록** 돕는다.
+**강력한 하위 호환성을 유지한다.** Spring은 버전이 진화하는 과정에서도 호환성을 깨뜨리는 변경 사항(breaking changes)이 거의 발생하지 않도록 매우 신중하게 관리되어 왔다. 또한 Spring은 **선별된 JDK 버전과 주요 서드파티 라이브러리들을 지원**함으로써, Spring에 의존하는 애플리케이션이나 외부 라이브러리가 **오랜 기간 안정적으로 유지, 관리될 수 있도록** 돕는다.
 
 ⇒ 새 버전이 나와도 나의 Spring 프로젝트는 여전히 돌아간다.
 

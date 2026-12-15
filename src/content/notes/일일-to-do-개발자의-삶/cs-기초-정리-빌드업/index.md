@@ -58,7 +58,7 @@ Github 링크: https://github.com/codesche/todorider/blob/main/computer-science/
 - **HTTPS:** TLS/SSL 기반 암호화 통신.
 - **면접 포인트:**
     - “대칭키/비대칭키를 혼합하여 성능과 보안을 모두 확보한다.” 
-    ****
+
 
 ### 2.3. REST API 원칙
 
@@ -69,8 +69,8 @@ Github 링크: https://github.com/codesche/todorider/blob/main/computer-science/
 ### **2.4. CORS**
 
 - 브라우저 보안 정책 → 다른 출처(origin)의 리소스 요청 제한.
-- 해결: 서버에서 `Access-Control-Allow-Origin` ****헤더 설정.
-****
+- 해결: 서버에서 `Access-Control-Allow-Origin` 헤더 설정.
+
 
 ---
 
@@ -96,7 +96,7 @@ Github 링크: https://github.com/codesche/todorider/blob/main/computer-science/
 - **READ UNCOMMITED**: Dirty Read 허용.
 - **READ COMMITED**: Dirty Read 방지. (Oracle 기본값)
 - **REPEATABLE READ**: Non-Repeatable Read 방지. (MySQL InnoDB 기본값)
-- **SERIALIZABLE**: ****완벽한 격리, 성능 저하 큼.
+- **SERIALIZABLE**: 완벽한 격리, 성능 저하 큼.
 - **면접 포인트:**
     - “현업에서는 READ COMMITTED나 REPEATABLE READ를 많이 사용한다.”
 
@@ -104,7 +104,7 @@ Github 링크: https://github.com/codesche/todorider/blob/main/computer-science/
 
 - Inner, Left, Right, Full Outer Join.
 - 실무에서는 주로 Inner, Left Join 사용.
-- **면접 포인트**: ****“데이터 양이 많을 때 조인 순서, 인덱스 고려가 필요하다.”
+- **면접 포인트**: “데이터 양이 많을 때 조인 순서, 인덱스 고려가 필요하다.”
 
 ---
 

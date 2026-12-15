@@ -559,7 +559,6 @@ public class InheritanceExample {
         child.walk();
     }
 }
-****
 ```
 
 - 부모가 없이는 자식이 있을 수 없다. 따라서 자식 객체를 생성하면 부모 객체가 먼저 생성되고 나서 자식 객체가 생성된다.
