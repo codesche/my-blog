@@ -423,3 +423,9 @@ td.merged {
 .prose h2 {
 	border-bottom-color: rgb(var(--gray-light));
 }
+
+/* 배경이 투명한 이미지(다이어그램 등)는 검은 선·화살표가 어두운 배경에 묻히므로
+   원래 작성 환경(흰 배경)과 같게 흰 바탕을 깔아 준다. 불투명한 이미지는 변화 없음. */
+.prose img {
+	background-color: #fff;
+}
