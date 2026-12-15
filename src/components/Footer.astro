@@ -52,8 +52,9 @@ const today = new Date();
 	footer {
 		margin-top: 4em;
 		padding: 3em 1.75em;
-		background: rgb(var(--ink));
-		color: rgba(var(--paper), 0.6);
+		background: #080706;
+		border-top: 1px solid rgb(var(--gray-light));
+		color: rgb(var(--gray));
 	}
 	.inner {
 		display: flex;
@@ -70,8 +71,8 @@ const today = new Date();
 		gap: 0.4em;
 	}
 	.wordmark {
-		color: rgb(var(--paper));
-		font-family: var(--font-serif);
+		color: rgb(var(--ink));
+		font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
 		font-size: 1.1em;
 		letter-spacing: 0.2em;
 	}
@@ -84,12 +85,12 @@ const today = new Date();
 	}
 	.social-links a {
 		display: flex;
-		color: rgba(var(--paper), 0.6);
+		color: rgb(var(--gray));
 		text-decoration: none;
 		transition: color 0.15s ease;
 	}
 	.social-links a:hover {
-		color: rgb(var(--paper));
+		color: rgb(var(--gold));
 	}
 	.social-links svg {
 		width: 22px;

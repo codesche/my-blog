@@ -46,7 +46,7 @@ const { posts } = Astro.props;
 		list-style: none;
 		margin: 0;
 		padding: 0;
-		border-top: 1px solid rgb(var(--ink));
+		border-top: 1px solid rgba(var(--gold), 0.5);
 	}
 	.post-list li {
 		border-bottom: 1px solid rgb(var(--gray-light));
@@ -78,10 +78,11 @@ const { posts } = Astro.props;
 		color: rgb(var(--black));
 		letter-spacing: -0.015em;
 	}
+	.post-card .title {
+		transition: color 0.15s ease;
+	}
 	.post-card:hover .title {
-		text-decoration: underline;
-		text-underline-offset: 0.22em;
-		text-decoration-thickness: 1px;
+		color: rgb(var(--gold));
 	}
 	.post-card .desc {
 		color: rgb(var(--gray));
@@ -98,7 +99,7 @@ const { posts } = Astro.props;
 		padding: 0.1em 0.55em;
 		border: 1px solid rgb(var(--gray-light));
 		border-radius: 3px;
-		color: rgb(var(--gray-dark));
+		color: rgb(var(--gray));
 		font-family: var(--font-mono);
 		font-size: 0.7em;
 		letter-spacing: 0.06em;
