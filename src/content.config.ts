@@ -33,4 +33,19 @@ const project = defineCollection({
 	}),
 });
 
-export const collections = { blog, project };
+const notes = defineCollection({
+	// Sub-pages of Writing posts: <post slug>/<sub>/.../index.md -> /writing/<post slug>/<sub>/
+	loader: glob({
+		base: './src/content/notes',
+		pattern: '**/index.md',
+		generateId: ({ entry }) => entry.replace(/\/?index\.md$/, ''),
+	}),
+	schema: z.object({
+		title: z.string(),
+		description: z.string(),
+		pubDate: z.coerce.date().optional(),
+		tags: z.array(z.string()).default([]),
+	}),
+});
+
+export const collections = { blog, project, notes };
