@@ -1,22 +1,83 @@
 ---
 import { type CollectionEntry, getCollection, render } from 'astro:content';
 import BlogPost from '../../layouts/BlogPost.astro';
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
 import { getReadingTime } from '../../utils/readingTime';
+
+type Post = CollectionEntry<'blog'>;
+type Note = CollectionEntry<'notes'>;
 
 export async function getStaticPaths() {
 	const posts = await getCollection('blog');
-	return posts.map((post) => ({
-		params: { slug: post.id },
-		props: post,
-	}));
+	const notes = await getCollection('notes');
+	return [
+		...posts.map((post) => ({ params: { slug: post.id }, props: { kind: 'post', entry: post, posts, notes } })),
+		...notes.map((note) => ({ params: { slug: note.id }, props: { kind: 'note', entry: note, posts, notes } })),
+	];
 }
-type Props = CollectionEntry<'blog'>;
 
-const post = Astro.props;
-const { Content } = await render(post);
-const readingTime = getReadingTime(post.body ?? '');
+interface Props {
+	kind: 'post' | 'note';
+	entry: Post | Note;
+	posts: Post[];
+	notes: Note[];
+}
+
+const { kind, entry, posts, notes } = Astro.props;
+const { Content } = await render(entry);
+
+// direct sub-pages not already linked from the body
+const body = entry.body ?? '';
+const children = notes
+	.filter((n) => n.id.startsWith(`${entry.id}/`) && !n.id.slice(entry.id.length + 1).includes('/'))
+	.filter((n) => !body.includes(`/writing/${n.id}/`))
+	.sort((a, b) => a.data.title.localeCompare(b.data.title, 'ko', { numeric: true }));
+
+// breadcrumb for sub-pages: Writing / parent post / ancestor sub-pages
+const crumbs = [{ href: '/writing/', label: 'Writing' }];
+if (kind === 'note') {
+	const parts = entry.id.split('/');
+	for (let i = 1; i < parts.length; i++) {
+		const id = parts.slice(0, i).join('/');
+		const page = i === 1 ? posts.find((p) => p.id === id) : notes.find((n) => n.id === id);
+		if (page) crumbs.push({ href: `/writing/${id}/`, label: page.data.title });
+	}
+}
+const post = entry as Post;
 ---
 
-<BlogPost {...post.data} readingTime={readingTime}>
-	<Content />
-</BlogPost>
+{
+	kind === 'post' ? (
+		<BlogPost {...post.data} readingTime={getReadingTime(body)}>
+			<Content />
+			{children.length > 0 && (
+				<section class="sub-pages">
+					<h2>하위 페이지 ({children.length})</h2>
+					<ul>
+						{children.map((c) => (
+							<li>
+								<a href={`/writing/${c.id}/`}>{c.data.title}</a>
+							</li>
+						))}
+					</ul>
+				</section>
+			)}
+		</BlogPost>
+	) : (
+		<ProjectLayout title={entry.data.title} description={entry.data.description} crumbs={crumbs}>
+			<Content />
+			{children.length > 0 && (
+				<section>
+					<h2>하위 페이지</h2>
+					<ul>
+						{children.map((c) => (
+							<li>
+								<a href={`/writing/${c.id}/`}>{c.data.title}</a>
+							</li>
+						))}
+					</ul>
+				</section>
+			)}
+		</ProjectLayout>
+	)
+}

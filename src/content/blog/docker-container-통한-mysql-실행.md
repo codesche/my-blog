@@ -7,7 +7,7 @@ tags: ["Docker"]
 ## docker mysql setting
 
 ```bash
-docker run --platform linux/amd64 -p 3306:3306 --name mysql_container -e MYSQL_ROOT_PASSWORD=root -e MYSQL_DATABASE=main -e MYSQL_USER=milky -e MYSQL_PASSWORD=0000 -d mysql
+docker run --platform linux/amd64 -p 3306:3306 --name mysql_container -e MYSQL_ROOT_PASSWORD=<REDACTED> -e MYSQL_DATABASE=main -e MYSQL_USER=milky -e MYSQL_PASSWORD=<REDACTED> -d mysql
 ```
 
 ```bash
@@ -22,7 +22,7 @@ docker run --platform linux/amd64 -p 3306:3306 --name mysql_container -e MYSQL_R
 ```
 
 ```bash
-docker run --platform linux/amd64 -p 3307:3306 --name mysql_container -e MYSQL_ROOT_PASSWORD=Minsung1234@ -e MYSQL_DATABASE=testdb -e MYSQL_USER=codesche -eMYSQL_PASSWORD=Minsung4366@ -d mysql
+docker run --platform linux/amd64 -p 3307:3306 --name mysql_container -e MYSQL_ROOT_PASSWORD=<REDACTED> -e MYSQL_DATABASE=testdb -e MYSQL_USER=codesche -eMYSQL_PASSWORD=<REDACTED> -d mysql
 ```
 
 # root 유저로 접근

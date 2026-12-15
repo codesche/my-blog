@@ -204,7 +204,7 @@ spring:
       mode: never
 
   elasticsearch:
-    uris: http://43.203.174.101:9200
+    uris: http://<EC2_PUBLIC_IP>:9200
 
   data:
     mongodb:
@@ -677,12 +677,12 @@ Running on Jenkins in /var/jenkins_home/workspace/jenkins-test
 19:34:39  [ssh-agent] Started.
 [Pipeline] {
 [Pipeline] sh
-19:34:40  + ssh -o StrictHostKeyChecking=no ubuntu@43.200.89.83 mkdir -p /home/ubuntu/moodbook
-19:34:40  + scp -o StrictHostKeyChecking=no build/libs/moodbook-0.0.1-SNAPSHOT.jar ubuntu@43.200.89.83:/home/ubuntu/moodbook/app.jar
-19:34:41  + scp -o StrictHostKeyChecking=no .env ubuntu@43.200.89.83:/home/ubuntu/moodbook/.env
-19:34:42  + scp -o StrictHostKeyChecking=no docker-compose.backend.yml ubuntu@43.200.89.83:/home/ubuntu/moodbook/docker-compose.yml
-19:34:42  + scp -o StrictHostKeyChecking=no Dockerfile ubuntu@43.200.89.83:/home/ubuntu/moodbook/Dockerfile
-19:34:42  + ssh -o StrictHostKeyChecking=no ubuntu@43.200.89.83 
+19:34:40  + ssh -o StrictHostKeyChecking=no ubuntu@<EC2_PUBLIC_IP> mkdir -p /home/ubuntu/moodbook
+19:34:40  + scp -o StrictHostKeyChecking=no build/libs/moodbook-0.0.1-SNAPSHOT.jar ubuntu@<EC2_PUBLIC_IP>:/home/ubuntu/moodbook/app.jar
+19:34:41  + scp -o StrictHostKeyChecking=no .env ubuntu@<EC2_PUBLIC_IP>:/home/ubuntu/moodbook/.env
+19:34:42  + scp -o StrictHostKeyChecking=no docker-compose.backend.yml ubuntu@<EC2_PUBLIC_IP>:/home/ubuntu/moodbook/docker-compose.yml
+19:34:42  + scp -o StrictHostKeyChecking=no Dockerfile ubuntu@<EC2_PUBLIC_IP>:/home/ubuntu/moodbook/Dockerfile
+19:34:42  + ssh -o StrictHostKeyChecking=no ubuntu@<EC2_PUBLIC_IP> 
 19:34:42                cd /home/ubuntu/moodbook &&
 19:34:42                docker compose down || true &&
 19:34:42                docker compose up -d --build

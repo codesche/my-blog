@@ -95,7 +95,7 @@ spring:
   datasource:
     url: jdbc:mysql://localhost:3306/batchdb
     username: root
-    password: password
+    password: <REDACTED>
     driver-class-name: com.mysql.cj.jdbc.Driver
   jpa:
     hibernate:

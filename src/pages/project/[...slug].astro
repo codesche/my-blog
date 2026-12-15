@@ -1,0 +1,51 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+
+export async function getStaticPaths() {
+	const all = await getCollection('project');
+	return all.map((entry) => ({ params: { slug: entry.id }, props: { entry, all } }));
+}
+
+interface Props {
+	entry: CollectionEntry<'project'>;
+	all: CollectionEntry<'project'>[];
+}
+
+const { entry, all } = Astro.props;
+const { Content } = await render(entry);
+
+// breadcrumb: Project / ancestors that exist as pages
+const parts = entry.id.split('/');
+const crumbs = [{ href: '/project/', label: 'Project' }];
+for (let i = 1; i < parts.length; i++) {
+	const id = parts.slice(0, i).join('/');
+	const page = all.find((p) => p.id === id);
+	if (page) crumbs.push({ href: `/project/${id}/`, label: page.data.title });
+}
+
+// direct children not already linked from the body
+const body = entry.body ?? '';
+const children = all
+	.filter((p) => p.id.startsWith(`${entry.id}/`) && !p.id.slice(entry.id.length + 1).includes('/'))
+	.filter((p) => !body.includes(`/project/${p.id}/`))
+	.sort((a, b) => a.data.title.localeCompare(b.data.title, 'ko', { numeric: true }));
+---
+
+<ProjectLayout title={entry.data.title} description={entry.data.description} crumbs={crumbs}>
+	<Content />
+	{
+		children.length > 0 && (
+			<section>
+				<h2>하위 페이지</h2>
+				<ul>
+					{children.map((c) => (
+						<li>
+							<a href={`/project/${c.id}/`}>{c.data.title}</a>
+						</li>
+					))}
+				</ul>
+			</section>
+		)
+	}
+</ProjectLayout>

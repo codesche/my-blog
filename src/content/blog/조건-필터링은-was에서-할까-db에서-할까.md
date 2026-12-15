@@ -175,7 +175,7 @@ spring:
   datasource:
     url: jdbc:mysql://localhost:3306/mydb?useSSL=false&characterEncoding=UTF-8&serverTimezone=Asia/Seoul
     username: myuser
-    password: mypass
+    password: <REDACTED>
     driver-class-name: com.mysql.cj.jdbc.Driver
     hikari:
       maximum-pool-size: 10
@@ -216,7 +216,7 @@ spring:
   datasource:
     url: jdbc:postgresql://localhost:5432/mydb
     username: myuser
-    password: mypass
+    password: <REDACTED>
     driver-class-name: org.postgresql.Driver
     hikari:
       maximum-pool-size: 10

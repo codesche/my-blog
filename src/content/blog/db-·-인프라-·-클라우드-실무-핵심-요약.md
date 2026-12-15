@@ -162,7 +162,7 @@ services:
   db:
     image: mysql:8.0
     environment:
-      MYSQL_ROOT_PASSWORD: password
+      MYSQL_ROOT_PASSWORD: <REDACTED>
       MYSQL_DATABASE: mydb
     volumes:
       - mysql_data:/var/lib/mysql
