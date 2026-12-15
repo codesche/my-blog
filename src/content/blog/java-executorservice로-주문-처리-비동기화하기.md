@@ -22,9 +22,9 @@ Java의 `ExecutorService`와 `CompletableFuture`를 활용하면 이런 비동�
 ## 핵심 개념: ExecutorService
 
 > 📌 Java 공식 문서 (java.util.concurrent.ExecutorService)
-
+>
 > "An Executor that provides methods to manage termination and methods that can produce a Future for tracking progress of one or more asynchronous tasks."
-
+>
 > — [docs.oracle.com/en/java/docs/api/java.base/java/util/concurrent/ExecutorService.html](http://docs.oracle.com/en/java/docs/api/java.base/java/util/concurrent/ExecutorService.html)
 
 `ExecutorService`는 `java.util.concurrent` 패키지에 속하며, **스레드 풀을 관리하고 비동기 작업을 제출(submit)·추적**할 수 있게 해주는 인터페이스다.
@@ -100,9 +100,9 @@ public class OrderService {
 ## 핵심 개념: CompletableFuture
 
 > 📌 Java 공식 문서 (java.util.concurrent.CompletableFuture)
-
+>
 > "A Future that may be explicitly completed (setting its value and status), and may be used as a CompletionStage, supporting dependent functions and actions that trigger upon its completion."
-
+>
 > — [docs.oracle.com/en/java/docs/api/java.base/java/util/concurrent/CompletableFuture.html](http://docs.oracle.com/en/java/docs/api/java.base/java/util/concurrent/CompletableFuture.html)
 
 `CompletableFuture`는 Java 8에서 추가된 클래스로, `Future`의 한계(블로킹 get, 체이닝 불가)를 극복한다.
@@ -123,9 +123,9 @@ public class OrderService {
 `ThreadPoolExecutor`의 `RejectedExecutionHandler`는 큐가 꽉 찼을 때의 정책이다.
 
 > 📌 Java 공식 문서 (ThreadPoolExecutor.CallerRunsPolicy)
-
+>
 > "A handler for rejected tasks that runs the rejected task directly in the calling thread of the execute method, unless the executor has been shut down, in which case the task is discarded."
-
+>
 > — [docs.oracle.com/en/java/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.CallerRunsPolicy.html](http://docs.oracle.com/en/java/docs/api/java.base/java/util/concurrent/ThreadPoolExecutor.CallerRunsPolicy.html)
 
 `CallerRunsPolicy`를 선택한 이유:
@@ -172,7 +172,7 @@ public void sendAllNotifications(Order order) {
 `ExecutorService`는 애플리케이션 종료 시 반드시 정리해야 한다.
 
 > 📌 Java 공식 문서
-
+>
 > "Initiates an orderly shutdown in which previously submitted tasks are executed, but no new tasks will be accepted."
 
 ```java
