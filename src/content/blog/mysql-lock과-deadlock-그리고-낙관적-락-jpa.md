@@ -181,8 +181,7 @@ public void transfer(Long fromId, Long toId, int amount) {
 
 - MySQL 락은 DB 단에서의 “**좌석 점유**”다.
 - DeadLock은 “**서로 자리를 놓지 못해 밥을 못 먹는 상황**”이다.
-- JPA에서 비관적 락은 `SELECT FOR UPDATE`,
-    
+- JPA에서 비관적 락은 `SELECT FOR UPDATE`,\
     낙관적 락은 `@Version`을 활용한 버전 비교다.
     
 - 비관적 락은 즉시 잠그고, 낙관적 락은 사후 검증한다.

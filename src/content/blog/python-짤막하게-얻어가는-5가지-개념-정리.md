@@ -22,16 +22,14 @@ print(f'{pi:.2f})   # 3.14
 ```
 
 1. Unpacking
-    1. 리스트나 튜플에서 값을 받아올 때 사용
-        
+    1. 리스트나 튜플에서 값을 받아올 때 사용\
         ```python
         person = ['희주',  20, 175]
         
         name, age, height = person
         ```
         
-    2. 만약 unpacking 사용을 하지 않는다면…
-        
+    2. 만약 unpacking 사용을 하지 않는다면…\
         ```python
         name = person[0]
         age = person[1]
@@ -39,8 +37,7 @@ print(f'{pi:.2f})   # 3.14
         ```
         
 
-1. 삼항 연산자 (ternary)
-    
+1. 삼항 연산자 (ternary)\
     ```python
     [true_value] if [condition] else [false_value] # 파이썬 지원
     ```

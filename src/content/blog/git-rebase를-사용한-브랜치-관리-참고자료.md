@@ -73,8 +73,7 @@ tags: ["Git"]
 ![스크린샷 2022-11-20 오후 7.58.30.png](./assets/git-rebase를-사용한-브랜치-관리-참고자료/image-03.png)
 
 - Merge는 master 브랜치와 feature 브랜치를 합치면서 새로운 커밋이 한 개 생기는 걸 확인할 수 있다.
-- Rebase는 Base를 옮기는 명령이라 했는데,
-    
+- Rebase는 Base를 옮기는 명령이라 했는데,\
     feature 브랜치의 첫 번째 작업을 master 브랜치에 이어붙이는 걸 확인할 수 있다.
     
 
@@ -128,8 +127,7 @@ Git Merge로 만들어진 브랜치 지옥…
 
 아무튼! 이 방식이 정답이다 하는건 없으니 상황에 맞는 병합 전략을 사용하자고 결론을 내며 글을 마무리하겠다.
 
-- 참고
-    
+- 참고\
     [https://devowen.com/430](https://devowen.com/430)
     
     [https://firework-ham.tistory.com/12](https://firework-ham.tistory.com/12)

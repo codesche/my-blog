@@ -149,8 +149,7 @@ CREATE INDEX idx_user_name_age ON user (name, age);
     - `innodb_buffer_pool_size`는 전체 메모리의 60~70%로 설정 권장
 3. **Query Cache (MySQL 8.0에서는 Deprecated)**
     - 대신 Redis / Valkey / ProxySQL 등 외부 캐시 레이어로 대체
-4. **Slow Query Log**
-    
+4. **Slow Query Log**\
     ```bash
     SET global slow_query_log = 1;
     SET global long_query_time = 2;

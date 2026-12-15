@@ -150,6 +150,13 @@ def main():
         return m.group(1)
 
     body = MD_LINK.sub(link, body)
+    # soft line breaks inside list items: Notion exports them as a
+    # whitespace-only line + indented text; join with a hard break instead
+    body = re.sub(
+        r"(\n( *)(?:[-*+]|\d+\.) [^\n]+)\n[ \t]+\n(\2 {2,})(?![-*+] |\d+\. |```)",
+        lambda m: m.group(1) + "\\\n" + m.group(3),
+        body,
+    )
     body = re.sub(r"\n{3,}", "\n\n", body)
 
     pub = parse_date(props.get("게시일", "")) or parse_date(

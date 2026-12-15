@@ -388,12 +388,10 @@ Spring Framework의 JAR 파일들은 **Java Module System (JPMS)**의 *module pa
 2. Spring은 각 JAR에 `Automatic-Module-Name`을 지정해 안정적인 모듈 이름 관리를 보장한다.
 3. **module path**와 **classpath** 모두 지원한다 → 즉, 구버전/신버전 Java 환경 모두에서 동작한다.
 
-- **이전(Java 8 이하)**:
-    
+- **이전(Java 8 이하)**:\
     클래스 로딩은 오직 *classpath* 기준 → 충돌 위험, 중복 클래스 로딩 문제 발생.
     
-- **이후(Java 9 이상)**:
-    
+- **이후(Java 9 이상)**:\
     `module-info.java`를 통해 **명시적 의존성 관리** 가능.
     
     예: `requires spring.context;`

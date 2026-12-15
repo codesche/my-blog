@@ -157,6 +157,5 @@ Enter a tablespace for HR [USERS]: 에서 Enter 클릭 후 다음 질문에서 y
 
 ![](./assets/oracle-mac-오라클-설치-hr-샘플-스키마-사용/image-10.png)
 
-- 📁 참고 자료
-    
+- 📁 참고 자료\
     [https://mingdodev.github.io/blog/2024-06-23-oracle-for-macOS/#hr-sample-database-사용하기](https://mingdodev.github.io/blog/2024-06-23-oracle-for-macOS/#hr-sample-database-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0)

@@ -61,8 +61,7 @@ allprojects {
 
 ### 3. 여러 개 서비스로 분리하여 폴더 생성 및 관련 정보 세팅
 
-- 폴더 구조
-    
+- 폴더 구조\
     ```java
     .
     ├── HELP.md
@@ -279,8 +278,7 @@ allprojects {
     ```
     
     - 폴더 구조상 6개의 서비스 폴더로 구분하였다.
-    - 해당 6개 폴더에 각각의 Application 클래스를 생성한다.
-        
+    - 해당 6개 폴더에 각각의 Application 클래스를 생성한다.\
         ```java
         package kuke.board.article;
         
@@ -295,15 +293,13 @@ allprojects {
         }
         ```
         
-    - application.yml 파일에는 server port 번호를 입력한다.
-        
+    - application.yml 파일에는 server port 번호를 입력한다.\
         ```yaml
         server.port: 9000
         ```
         
     - 각 폴더의 build.gradle에는 다음과 같이 세팅한다.
-    - spring-web 의존 라이브러리를 세팅
-        
+    - spring-web 의존 라이브러리를 세팅\
         ```java
         dependencies {
             implementation 'org.springframework.boot:spring-boot-starter-web'
@@ -332,8 +328,7 @@ allprojects {
     
     ![](./assets/springboot-msa-microservice-architecture-세팅-가이드/image-06.png)
     
-    - view
-        
+    - view\
         ![](./assets/springboot-msa-microservice-architecture-세팅-가이드/image-07.png)
         
 

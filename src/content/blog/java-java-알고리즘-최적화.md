@@ -21,8 +21,7 @@ tags: ["Algorithm"]
     - ArrayList는 배열 최대 크기만큼 요소를 추가할 수 있으며, 요소를 더 추가할 수 없는 경우 더 큰 배열을 새로 할당한 다음 기존 값을 복사한다.
     - ArrayList에 초기 용량값을 설정하지 않으면 처음에 빈 배열로 시작하고 요소가 추가될 때 용량 10인 기반 배열을 할당한다.
     - ArrayList 크기를 정확히 결정하고 시작하는 게 성능은 더 낫다.
-    - 랜덤 액세스가 필요한 알고리즘을 구사할 때는 ArrayList를 권장한다.
-        
+    - 랜덤 액세스가 필요한 알고리즘을 구사할 때는 ArrayList를 권장한다.\
         ```java
         @Benchmark
         public List<String> properlySizedArrayList() {

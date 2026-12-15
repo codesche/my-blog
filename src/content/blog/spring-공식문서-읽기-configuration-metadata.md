@@ -55,14 +55,12 @@ The value of the `id` attribute can be used to refer to collaborating objects. T
 
 For instantiating a container, the location path or paths to the XML resource files need to be supplied to a `ClassPathXmlApplicationContext` constructor that let the container load configuration metadata from a variety of external resources, such as the local file system, the Java `CLASSPATH`, and so on.
 
-- Java
-    
+- Java\
     ```java
     ApplicationContext context = new ClassPathXmlApplicationContext("services.xml", "daos.xml");
     ```
     
-- Kotlin
-    
+- Kotlin\
     ```kotlin
     val context = ClassPathXmlApplicationContext("services.xml", "daos.xml")
     ```

@@ -7,8 +7,7 @@ tags: ["SpringBoot"]
 > 💡 **기존의 JWT 토큰과 다르게 적용되는 코드 내용에 대한 정리**
 
 - 예전에는 set을 앞에다 붙여서 코드를 작성했다면 지금은 작성하지 않는다.
-    - 과거
-        
+    - 과거\
         ```java
         private String makeToken(Date expiry, User user) {
             Date now = new Date();
@@ -27,8 +26,7 @@ tags: ["SpringBoot"]
         }
         ```
         
-    - 현재
-        
+    - 현재\
         ```java
         // JWT 토큰 생성 메서드
         private String makeToken(User user, Date expiredDate) {
@@ -50,8 +48,7 @@ tags: ["SpringBoot"]
         
 
 - 유효성 검증 관련된 코드 작성도 다음과 같이 한다.
-    - 과거
-        
+    - 과거\
         ```java
         public boolean validToken(String token) {
             try {
@@ -65,8 +62,7 @@ tags: ["SpringBoot"]
         }
         ```
         
-    - 현재
-        
+    - 현재\
         ```java
         // JWT 토큰 유효성 검증 메서드
         public boolean validToken(String token) {

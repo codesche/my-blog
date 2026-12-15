@@ -42,8 +42,7 @@ tags: ["Database"]
 
 ### 2.3. 대규모 트래픽 아키텍처 패턴
 
-- **CQRS(Command Query Responsibility Segregation)**
-    
+- **CQRS(Command Query Responsibility Segregation)**\
     ```mermaid
     flowchart TB
         subgraph Write DB
@@ -65,8 +64,7 @@ tags: ["Database"]
     - 쓰기와 읽기를 분리해 DB 부하 분산
     - 읽기는 replica DB, 쓰기는 master DB 활용
 
-- **Event Driven Architecture (Kafka 활용)**
-    
+- **Event Driven Architecture (Kafka 활용)**\
     ```mermaid
     flowchart LR
         Client[사용자 요청] --> LB[로드밸런서]

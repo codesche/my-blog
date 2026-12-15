@@ -41,8 +41,7 @@ public class ex6 {
 
 ```
 
-- 객체의 생성과 사용 예제
-    
+- 객체의 생성과 사용 예제\
     ```java
     public class Ex6_2 {
         public static void main(String[] args) {
@@ -69,8 +68,7 @@ public class ex6 {
 - 조건:
     - 메서드 이름이 같아야 한다.
     - 매개변수의 개수 또는 타입이 달라야 한다.
-- 오버로딩 예제
-    
+- 오버로딩 예제\
     ```java
     class Calculator {
         int add(int a, int b) {
@@ -126,8 +124,7 @@ public class ex6 {
         - 생성자의 이름은 클래스의 이름과 같아야 한다.
         - 생성자는 리턴 값이 없다.
 
-- 생성자 구조
-    
+- 생성자 구조\
     ```java
     클래스이름(타입 변수명, 타입 변수명, ...) {
     		// 인스턴스 생성 시 수행될 코드,

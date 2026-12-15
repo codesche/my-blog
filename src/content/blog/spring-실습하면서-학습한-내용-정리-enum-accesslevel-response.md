@@ -338,8 +338,7 @@ Food 또한 Proxy로 조회하는 getReference를 활용하면 어떨까?
 당연하게도 Food 또한 Proxy 객체 생성에 오류가 발생한다.
 
 - **Food와 Store 모두** **(access = AccessLevel.*PRIVATE*) 로 조회하지만 Proxy가 아닌 실제 Entity 객체로 조회한다면 어떻게 될까? 즉,  EAGER (즉시로딩)**
-    - @ManyToOne(fetch = FetchType.EAGER)
-        
+    - @ManyToOne(fetch = FetchType.EAGER)\
         ```java
         // Food Entity 클래스
         
