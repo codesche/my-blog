@@ -1,26 +1,29 @@
 /*
-  codesche — monochrome theme
-  잉크(검정)와 종이(흰색) 두 가지 색만 쓰고, 회색은 그 사이 농도로만 사용한다.
+  codesche — dark & gold theme
+  거의 검은 배경(--paper) 위에 크림색 글자(--ink), 포인트는 골드(--gold) 하나만 쓴다.
  */
 
 :root {
 	/* palette (RGB triplets so they can be used with alpha) */
-	--ink: 12, 12, 12;
-	--paper: 255, 255, 255;
-	--black: 12, 12, 12; /* 제목 */
-	--gray-dark: 38, 38, 38; /* 본문 */
-	--gray: 112, 112, 112; /* 보조 텍스트 */
-	--gray-light: 228, 228, 228; /* 구분선 */
-	--soft: 246, 246, 245; /* 옅은 면 */
+	--paper: 12, 11, 10; /* 배경 */
+	--ink: 238, 231, 219; /* 강조 글자 (크림) */
+	--gold: 214, 152, 62; /* 포인트 */
+	--black: 241, 235, 224; /* 제목 */
+	--gray-dark: 204, 196, 184; /* 본문 */
+	--gray: 140, 132, 120; /* 보조 텍스트 */
+	--gray-light: 46, 42, 38; /* 구분선 */
+	--soft: 22, 20, 18; /* 카드·면 */
 	--bg: var(--paper);
-	--accent: rgb(var(--ink));
-	--accent-dark: rgb(var(--ink));
+	--accent: rgb(var(--gold));
+	--accent-dark: rgb(var(--gold));
 
 	--radius: 6px;
 	--font-sans:
 		'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo',
 		'Noto Sans KR', 'Malgun Gothic', 'Segoe UI', Roboto, sans-serif;
-	--font-serif: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+	--font-serif:
+		'Noto Serif KR', 'Iowan Old Style', 'Palatino Linotype', Palatino, 'AppleMyungjo', 'Batang',
+		Georgia, serif;
 	--font-mono: var(--font-d2coding), ui-monospace, SFMono-Regular, monospace;
 }
 
@@ -49,7 +52,7 @@ body {
 	-webkit-font-smoothing: antialiased;
 }
 ::selection {
-	background: rgb(var(--ink));
+	background: rgb(var(--gold));
 	color: rgb(var(--paper));
 }
 main {
@@ -70,9 +73,14 @@ h6 {
 	letter-spacing: -0.02em;
 	font-weight: 700;
 }
+h1,
+h2 {
+	font-family: var(--font-serif);
+	font-weight: 600;
+	letter-spacing: -0.02em;
+}
 h1 {
-	font-size: 2.1em;
-	letter-spacing: -0.03em;
+	font-size: 2.2em;
 }
 h2 {
 	font-size: 1.6em;
@@ -93,11 +101,13 @@ b {
 }
 a {
 	color: rgb(var(--ink));
+	text-decoration-color: rgba(var(--gold), 0.7);
 	text-decoration-thickness: 1px;
 	text-underline-offset: 0.2em;
 }
 a:hover {
-	text-decoration-thickness: 2px;
+	color: rgb(var(--gold));
+	text-decoration-color: rgb(var(--gold));
 }
 p {
 	margin: 0 0 1.25em;
@@ -125,6 +135,7 @@ code {
 }
 pre {
 	padding: 1.25em 1.5em;
+	border: 1px solid rgb(var(--gray-light));
 	border-radius: var(--radius);
 	font-family: var(--font-mono);
 	font-size: 0.9em;
@@ -137,7 +148,7 @@ pre > code {
 blockquote {
 	margin: 0;
 	padding: 0.2em 0 0.2em 1.2em;
-	border-left: 3px solid rgb(var(--ink));
+	border-left: 2px solid rgb(var(--gold));
 	color: rgb(var(--gray-dark));
 }
 hr {
@@ -149,7 +160,7 @@ hr {
 .eyebrow {
 	display: block;
 	margin: 0 0 0.9em 0;
-	color: rgb(var(--gray));
+	color: rgb(var(--gold));
 	font-family: var(--font-mono);
 	font-size: 0.72rem;
 	font-weight: 700;
@@ -237,7 +248,7 @@ hr {
 .table-wrap {
 	width: 100%;
 	overflow-x: auto;
-	border: 1px solid rgba(var(--ink), 0.85);
+	border: 1px solid rgb(var(--gray-light));
 	border-radius: var(--radius);
 }
 table {
@@ -257,17 +268,14 @@ td {
 	vertical-align: top;
 }
 th {
-	background: rgb(var(--ink));
-	color: rgb(var(--paper));
+	background: rgb(var(--soft));
+	color: rgb(var(--gold));
 	font-weight: 600;
 	white-space: nowrap;
-	border-color: rgb(var(--ink));
-}
-th + th {
-	border-left-color: rgba(var(--paper), 0.25);
+	border-bottom-color: rgba(var(--gold), 0.45);
 }
 tbody tr:nth-child(even) td {
-	background: rgb(var(--soft));
+	background: rgba(var(--ink), 0.025);
 }
 /* wrapper가 바깥 테두리를 맡으므로 가장자리 선은 지운다 */
 .table-wrap tr > :first-child {
@@ -294,7 +302,7 @@ td code {
 	list-style: none;
 	margin: 1.5em 0 2em;
 	padding: 0;
-	border-top: 1px solid rgb(var(--ink));
+	border-top: 1px solid rgba(var(--gold), 0.5);
 }
 .prose .lecture-list li {
 	margin: 0;
@@ -333,8 +341,7 @@ td code {
 	line-height: 1.7;
 }
 a.lecture-item:hover .l-title {
-	text-decoration: underline;
-	text-underline-offset: 0.2em;
+	color: rgb(var(--gold));
 }
 span.lecture-item .l-title {
 	color: rgb(var(--gray));
@@ -396,4 +403,23 @@ td.merged {
 .prose blockquote ul,
 .prose blockquote ol {
 	margin-top: 0.4em;
+}
+
+/* 머리표 앞의 골드 가로선 */
+.eyebrow.lined {
+	display: inline-flex;
+	align-items: center;
+	gap: 1em;
+}
+.eyebrow.lined::before {
+	content: '';
+	width: 2.6em;
+	height: 1px;
+	background: rgb(var(--gold));
+}
+.prose h3 {
+	color: rgb(var(--black));
+}
+.prose h2 {
+	border-bottom-color: rgb(var(--gray-light));
 }
