@@ -1,0 +1,91 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+
+interface Crumb {
+	href: string;
+	label: string;
+}
+
+interface Props {
+	title: string;
+	description: string;
+	crumbs?: Crumb[];
+}
+
+const { title, description, crumbs = [] } = Astro.props;
+---
+
+<!doctype html>
+<html lang="ko">
+	<head>
+		<BaseHead title={title} description={description} />
+		<style>
+			.project {
+				width: 760px;
+				max-width: calc(100% - 2em);
+				margin: 0 auto;
+				padding: 3em 1em;
+				color: rgb(var(--gray-dark));
+			}
+			.crumbs {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.4em;
+				margin-bottom: 1.2em;
+				font-size: 0.9em;
+				color: rgb(var(--gray));
+			}
+			.crumbs a {
+				color: rgb(var(--gray));
+				text-decoration: none;
+			}
+			.crumbs a:hover {
+				color: var(--accent);
+			}
+			.project h1 {
+				margin: 0 0 0.8em;
+				color: rgb(var(--black));
+			}
+			.project :global(p) {
+				margin: 0 0 0.75em;
+			}
+			.project :global(li > p) {
+				margin: 0.2em 0;
+			}
+			.project :global(img) {
+				display: block;
+				width: 100%;
+				height: auto;
+				margin: 1.5em auto;
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 12px;
+			}
+			.project :global(table) {
+				display: block;
+				overflow-x: auto;
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main class="project">
+			{
+				crumbs.length > 0 && (
+					<nav class="crumbs" aria-label="경로">
+						{crumbs.map((c, i) => (
+							<>
+								{i > 0 && <span>/</span>}
+								<a href={c.href}>{c.label}</a>
+							</>
+						))}
+					</nav>
+				)
+			}
+			<h1>{title}</h1>
+			<slot />
+		</main>
+		<Footer />
+	</body>
+</html>

@@ -18,4 +18,19 @@ const blog = defineCollection({
 		}),
 });
 
-export const collections = { blog };
+const project = defineCollection({
+	// Notion "Project" pages: <project>/index.md and nested sub-pages
+	loader: glob({
+		base: './src/content/project',
+		pattern: '**/index.md',
+		generateId: ({ entry }) => entry.replace(/\/?index\.md$/, ''),
+	}),
+	schema: z.object({
+		title: z.string(),
+		description: z.string(),
+		pubDate: z.coerce.date().optional(),
+		tags: z.array(z.string()).default([]),
+	}),
+});
+
+export const collections = { blog, project };
