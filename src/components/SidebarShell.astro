@@ -32,6 +32,20 @@ const { activeTag, showActive = true } = Astro.props;
 		position: sticky;
 		top: 2em;
 		align-self: start;
+		/* scrolls on its own, independent of the page */
+		max-height: calc(100vh - 4em);
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		padding-right: 0.4em;
+		scrollbar-width: thin;
+		scrollbar-color: rgb(var(--gray-light)) transparent;
+	}
+	.sidebar::-webkit-scrollbar {
+		width: 6px;
+	}
+	.sidebar::-webkit-scrollbar-thumb {
+		background: rgb(var(--gray-light));
+		border-radius: 3px;
 	}
 	.content {
 		width: 100%;
@@ -52,6 +66,8 @@ const { activeTag, showActive = true } = Astro.props;
 		}
 		.sidebar {
 			position: static;
+			max-height: none;
+			overflow: visible;
 		}
 	}
 </style>
