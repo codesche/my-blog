@@ -1,0 +1,42 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { Content } from '../data/about.md';
+
+const title = 'About me';
+const description = 'codesche — 경력, 프로젝트, 기술 스택, 교육 이력을 정리한 소개 페이지';
+---
+
+<!doctype html>
+<html lang="ko">
+	<head>
+		<BaseHead title={title} description={description} />
+		<style>
+			.about {
+				max-width: 760px;
+				margin: 0 auto;
+				padding: 3em 1em;
+			}
+			.about h1 {
+				margin-bottom: 0.5em;
+			}
+			.about :global(h2) {
+				margin-top: 2.2em;
+				padding-bottom: 0.3em;
+				border-bottom: 1px solid rgb(var(--gray-light));
+			}
+			.about :global(li) {
+				line-height: 1.7;
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main class="about">
+			<h1>About me</h1>
+			<Content />
+		</main>
+		<Footer />
+	</body>
+</html>

@@ -38,6 +38,36 @@ const posts = (await getCollection('blog'))
 				color: rgb(var(--gray-dark));
 				line-height: 1.8;
 			}
+			.about-card {
+				display: flex;
+				flex-direction: column;
+				gap: 0.35em;
+				max-width: 640px;
+				margin-top: 1.5em;
+				padding: 1em 1.25em;
+				border: 1px solid rgb(var(--gray-light));
+				border-radius: 10px;
+				color: inherit;
+				text-decoration: none;
+				transition:
+					border-color 0.15s ease,
+					transform 0.15s ease;
+			}
+			.about-card:hover {
+				border-color: var(--accent);
+				transform: translateY(-2px);
+			}
+			.about-title {
+				font-weight: 700;
+				color: rgb(var(--black));
+			}
+			.about-card:hover .about-title {
+				color: var(--accent);
+			}
+			.about-desc {
+				color: rgb(var(--gray-dark));
+				font-size: 0.95em;
+			}
 			.section-head {
 				display: flex;
 				align-items: baseline;
@@ -140,6 +170,12 @@ const posts = (await getCollection('blog'))
 					알고 있는 지식과 정보를 쉽게 전달하기 위해 노력합니다.<br />
 					개발과 엔지니어링을 모두 잘하고 싶은 차세대 올라운더를 지향하고 있습니다.
 				</p>
+				<a class="about-card" href="/about">
+					<span class="about-title">About me →</span>
+					<span class="about-desc">
+						경력, 프로젝트, 기술 스택, 교육과 수상 이력을 한 페이지에 정리했습니다.
+					</span>
+				</a>
 			</section>
 
 			<section>
