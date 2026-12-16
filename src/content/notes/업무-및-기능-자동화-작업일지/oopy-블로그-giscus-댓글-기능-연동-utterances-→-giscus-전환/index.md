@@ -14,7 +14,7 @@ oopy 블로그에 댓글 기능을 연동했다. 처음엔 Utterances로 시작�
 
 ## 연동 대상
 
-- **블로그 플랫폼**: oopy ([codesche.oopy.io](http://codesche.oopy.io))
+- **블로그 플랫폼**: oopy (codesche.oopy.io, 현재는 codesche.com으로 이전)
 - **댓글 저장소**: `codesche/blog-comment-repo` (GitHub Public Repository)
 - **최종 댓글 시스템**: Giscus (GitHub Discussions 기반)
 
