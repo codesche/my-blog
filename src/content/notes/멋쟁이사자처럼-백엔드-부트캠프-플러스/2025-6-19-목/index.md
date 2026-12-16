@@ -279,7 +279,7 @@ Github 링크: https://github.com/codesche/2025-likelion-exercise
 ### 진행내용
 
 - 코드 및 분석내용 정리
-    - [https://codesche.oopy.io/217de3f7-e3a8-8086-bae9-e4d2e120edbb](https://codesche.oopy.io/217de3f7-e3a8-8086-bae9-e4d2e120edbb)
+    - [Web Socket(STOMP, Redis)](/writing/web-socket-stomp-redis/)
 
 - application.properties
 

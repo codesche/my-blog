@@ -38,7 +38,6 @@ session을 사용한다고 해서 cookie를 안쓰는 것은 아니다. 다만 c
 
 **session 방식의 flow**
 
-[](https://oopy.lazyrockets.com/api/v2/notion/image?src=https%3A%2F%2Fs3-us-west-2.amazonaws.com%2Fsecure.notion-static.com%2Fc7e94569-f1f8-4b39-9b9f-1fa3cedde0fd%2F1_Hg1gUTXN5E3Nrku0jWCRow.png&blockId=f169f97a-0dbe-4990-a871-5593753d5fef)
 
 1. 클라이언트가 서버에게 로그인 정보가 들어있는 파라미터와 함께 login 요청을 한다.
 2. 서버에서 login인증을 하고 정보가 올바르면 세션 객체를 생성하고 세션 Id를 Set-cookie를 통해 클라이언트에게 전달한다.
@@ -78,11 +77,9 @@ session을 사용한다고 해서 cookie를 안쓰는 것은 아니다. 다만 c
 
 세션 방식과 큰 차이는 인증 정보를 서버쪽에 저장을 하지 않는 다는 것이다.  idle에 jwt를 추가하면 여러가지 메소드를 사용할 수 있게 되는데 이것을 이용하여 뚝딱뚝딱 넣고 싶은 정보를 넣어서 token을 만들어 낸다. 이 token은 육안으론 해석하기 힘든 문자열로 만들어져 있고  [https://jwt.io/](https://jwt.io/)에서 해독하면 json형태로 들어있는 정보를 볼 수 있다.
 
-[](https://oopy.lazyrockets.com/api/v2/notion/image?src=https%3A%2F%2Fs3-us-west-2.amazonaws.com%2Fsecure.notion-static.com%2F7523331f-1754-4a7a-b3b3-bb24b1586e41%2Fjwt_.png&blockId=cfb63596-49e7-41f5-b4f9-fbdddf79804c)
 
 **JWT의 flow**
 
-[](https://oopy.lazyrockets.com/api/v2/notion/image?src=https%3A%2F%2Fs3-us-west-2.amazonaws.com%2Fsecure.notion-static.com%2Feaea527a-b62d-4e6b-8305-408b3afb8417%2FJWT_tokens_EN.png&blockId=97f64c9a-fe4f-4233-b5fd-93eee0370245)
 
 1. 클라이언트가 서버에게 로그인 정보가 들어있는 파라미터와 함께 login 요청을 한다.(세션과 동일)
 2. 로그인 정보가 올바르면 서버에서 (해독하면)json형식으로 된 토큰을 발행한다.

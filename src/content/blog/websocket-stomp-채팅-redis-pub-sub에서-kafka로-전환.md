@@ -10,7 +10,7 @@ tags: ["SpringBoot"]
 DungeonTalk은 AI와 함께하는 TRPG(테이블탑 롤플레잉 게임) 플랫폼이다. 초기에는 Redis Pub/Sub을 사용하여 채팅 메시지를 브로드캐스팅했지만, 서비스 안전성과 확장성을 고려하여 Kafka로의 전환을 시도하게 되었다. 왜 Kafka로 전환을 했고 어떻게 구현했는지 그리고 어떤 문제를 겪었는지에 대해 정리해보고자 한다.
 
 **이전 Redis Pub/Sub 비동기 처리 관련 글 참고:**
-[https://codesche.oopy.io/287de3f7-e3a8-8018-9783-fcc4aa2aba36](https://codesche.oopy.io/287de3f7-e3a8-8018-9783-fcc4aa2aba36)
+[WebSocket(STOMP) 채팅 리팩토링 - 채팅 도메인 비동기 처리](/writing/websocket-stomp-채팅-리팩토링-채팅-도메인-비동기-처리/)
 
 ## 1. 전환 배경: 왜 Redis Pub/Sub에서 Kafka로?
 
