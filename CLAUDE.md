@@ -26,52 +26,50 @@ Claude Code가 이 저장소에서 작업할 때 참고할 컨텍스트입니다
 
 ## 3. 기술 스택
 
-- Astro 5.x, Content Collections (`src/content/config.ts`)
-- MDX (다이어그램/코드 스니펫 임베드용)
-- 배포: Cloudflare Pages (Cloudflare Registrar 도메인과 연동 예정)
-- 스타일: Tailwind CSS
+- Astro 7.x + MDX, Content Collections (`src/content.config.ts`)
+- 배포: Cloudflare Workers Builds — `main` 머지 시 자동 배포, PR마다 미리보기 URL (`wrangler.jsonc`)
+- 스타일: `src/styles/global.css` (Tailwind 미사용). 다크·골드 단일 테마, 토글 없음
 - 배지/스킬 표시 등 시각 요소는 SVG 또는 간단한 컴포넌트로, 무거운 JS 라이브러리 지양 (Astro의 zero-JS 철학 유지)
+
+> 운영 전반(이전 이력, 작성 규칙, 이미지, 배포, Obsidian/Claude로 글 쓰는 법)은 `docs/blog-operations-guide.md` 참고.
 
 ## 4. Content Collection 스키마
 
-```ts
-// src/content/config.ts
-import { defineCollection, z } from 'astro:content';
+실제 스키마는 `src/content.config.ts`. 새 글은 `blog` 컬렉션:
 
-const blog = defineCollection({
-  type: 'content',
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    pubDate: z.coerce.date(),
-    tags: z.array(z.string()).default([]),
-    series: z.string().optional(),      // 예: "AppSec Roadmap"
-    level: z.string().optional(),       // 예: "LV.00" ~ "LV.09"
-    draft: z.boolean().default(false),
-  }),
-});
+| 필드 | 필수 | 설명 |
+|---|---|---|
+| `title` | ✅ | 제목 |
+| `description` | ✅ | 목록·검색 결과 요약 |
+| `pubDate` | ✅ | `'2026-12-16'` 또는 `'2026-12-16T21:00:00+09:00'` |
+| `updatedDate` | | 수정일 |
+| `heroImage` | | `./assets/<slug>/cover.png` |
+| `tags` | | 사이드바 카테고리. 기존 태그 철자 그대로 |
 
-export const collections = { blog };
-```
-
-- `series` + `level` 필드는 AppSec 로드맵(LV.00~LV.09) 포스트를 구조화하는 데 사용
-- 로드맵과 무관한 일반 회고/프로젝트 글은 `series` 생략 가능
+- `project`, `notes` 컬렉션은 oopy에서 옮긴 프로젝트·하위 페이지용 (`<폴더>/index.md`).
+- `series`, `level`(AppSec 로드맵), `draft` 필드는 **아직 없음**. 필요해지면 스키마에 먼저 추가할 것. 지금은 `draft: true`를 써도 무시되고 발행됨.
 
 ## 5. 사이트 구조
 
 ```
 src/
-  content/blog/         ← 모든 포스트 (로드맵 + 일반 회고)
+  content/blog/<slug>.md       ← 새 글 (URL: /writing/<slug>/)
+  content/blog/assets/<slug>/  ← 새 글 이미지
+  content/notes/               ← 이전한 글의 하위 페이지 (/writing/<부모>/<하위>/)
+  content/project/             ← 프로젝트 (/project/...)
+  data/about.md                ← About 본문
   pages/
     index.astro
-    about.astro         ← 이력/자기소개 요약 (섹션 6 참고)
-    portfolio.astro      ← 주요 프로젝트 요약 (섹션 6 참고)
-    blog/index.astro
-    blog/[...slug].astro
+    about.astro
+    writing/index.astro, writing/[...slug].astro, writing/tags/[tag].astro
+    project/index.astro, project/[...slug].astro
     rss.xml.js
   layouts/
   components/
 ```
+
+- `/portfolio` 페이지는 아직 없음 (섹션 6은 만들 때의 지침).
+- 새 글 생성: `npm run new -- "제목" "태그1,태그2"`
 
 ## 6. About / Portfolio 페이지 — 작성 지침
 
